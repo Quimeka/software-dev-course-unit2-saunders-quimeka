@@ -8,17 +8,19 @@ public class UserResponseDTO {
     private String email;
     private String theme;
     private String font;
+    private String token; // Add token field to the response DTO to support email updates ONLY
 
     public UserResponseDTO() {
     }
 
-    public UserResponseDTO(Integer id, String firstName, String lastName, String email, String theme, String font) {
+    public UserResponseDTO(Integer id, String firstName, String lastName, String email, String theme, String font, String token) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.theme = theme;
         this.font = font;
+        this.token = token;
     }
 
     public Integer getId() {
@@ -67,5 +69,13 @@ public class UserResponseDTO {
 
     public void setFont(String font) {
         this.font = font;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
     }
 }

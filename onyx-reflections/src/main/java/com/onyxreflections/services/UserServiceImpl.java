@@ -5,6 +5,8 @@ import com.onyxreflections.exceptions.ItemAlreadyExistsException;
 import com.onyxreflections.model.User;
 import com.onyxreflections.repository.UserRepository;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.authentication.BadCredentialsException;
+import com.onyxreflections.exceptions.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +21,72 @@ public class UserServiceImpl implements UserService {
         this.modelMapper = modelMapper;
         this.userRepository = userRepository;
         this.encoder = encoder;
+    }
+
+    @Override
+    public UserDTO getUserByEmail(String email) {
+        User user = userRepository.findByEmail(email).orElse(null);
+        if (user == null) {
+            throw new UsernameNotFoundException("User not found for email: " + email);
+        }
+        return mapToUserDTO(user);
+    }
+
+    @Override
+    public UserDTO getUserById(Integer id) {
+        User user = userRepository.findById(id).orElse(null);
+        if (user == null) {
+            throw new UsernameNotFoundException("User not found for id: " + id);
+        }
+        return mapToUserDTO(user);
+    }
+
+    @Override
+    public UserDTO updateUserProfile(Integer id, UserDTO userDTO) {
+        User user = userRepository.findById(id).orElse(null);
+        if (user == null) {
+            throw new UsernameNotFoundException("User not found for id: " + id);
+        }
+        user.setFirstName(userDTO.getFirstName());
+        user.setLastName(userDTO.getLastName());
+
+        //Check if email is being updated and confirm it does not already exist in the database
+        if(!user.getEmail().equals(userDTO.getEmail()) && userRepository.existsByEmail(userDTO.getEmail())) {
+            throw new ItemAlreadyExistsException("Profile already exists for " + userDTO.getEmail());
+        }
+        user.setEmail(userDTO.getEmail());
+        user = userRepository.save(user);
+        return mapToUserDTO(user);
+    }
+
+    @Override
+    public UserDTO updateUserPreferences(Integer id, String theme, String font){
+        User user = userRepository.findById(id).orElse(null);
+        if (user == null) {
+            throw new UsernameNotFoundException("User not found for id: " + id);
+        }
+        user.setTheme(theme);
+        user.setFont(font);
+        user = userRepository.save(user);
+        return mapToUserDTO(user);
+    }
+
+    @Override
+    public void deleteUser(Integer id) {
+        userRepository.deleteById(id);
+    }
+
+    @Override
+    public void updateUserPassword(Integer id, String currentPassword, String newPassword) {
+        User user = userRepository.findById(id).orElse(null);
+        if (user == null) {
+            throw new UsernameNotFoundException("User not found for id: " + id);
+        }
+        if (!encoder.matches(currentPassword, user.getPassword())) {
+            throw new BadCredentialsException("Current password is incorrect");
+        }
+        user.setPassword(encoder.encode(newPassword));
+        userRepository.save(user);
     }
 
     @Override
