@@ -3,16 +3,10 @@ package com.onyxreflections.dto.request;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
-import java.sql.Timestamp;
 import java.time.LocalDate;
 
 public class JournalEntryRequestDTO {
-
-    @NotNull
-    private Integer userId;
 
     @NotBlank(message = "Journal entry is required.")
     @Size(min = 1, message = "Journal entry should not be blank")
@@ -30,20 +24,11 @@ public class JournalEntryRequestDTO {
     public JournalEntryRequestDTO() {
     }
 
-    public JournalEntryRequestDTO(Integer userId, String entryText, String mood, String depth, LocalDate entryDate) {
-        this.userId = userId;
+    public JournalEntryRequestDTO( String entryText, String mood, String depth, LocalDate entryDate) {
         this.entryText = entryText;
         this.mood = mood;
         this.depth = depth;
         this.entryDate = entryDate;
-    }
-
-    public Integer getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Integer userId) {
-        this.userId = userId;
     }
 
     public String getEntryText() {
