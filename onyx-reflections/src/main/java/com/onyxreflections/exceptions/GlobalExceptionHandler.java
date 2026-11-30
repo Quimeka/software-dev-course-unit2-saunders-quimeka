@@ -87,6 +87,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return new ResponseEntity<>(errorObject, HttpStatus.NOT_FOUND);
     }
 
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(JournalEntryNotFoundException.class)
+    protected ResponseEntity<Object> handleJournalEntryNotFoundException(JournalEntryNotFoundException ex,                                                                     WebRequest request) {
+        ErrorObject errorObject = new ErrorObject(
+                HttpStatus.NOT_FOUND.value(),
+                ex.getMessage(),
+                new Date(),
+                "JOURNAL_ENTRY_NOT_FOUND"
+        );
+        return new ResponseEntity<>(errorObject, HttpStatus.NOT_FOUND);
+    }
+
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
                                                                   HttpHeaders headers,
