@@ -9,14 +9,16 @@ import java.util.List;
 
 public interface JournalEntryService {
 
-    JournalEntryResponseDTO createJournalEntry(JournalEntryRequestDTO journalEntryRequestDTO, Integer userId);
+    JournalEntryResponseDTO createJournalEntry(JournalEntryRequestDTO journalEntryRequestDTO, String email);
 
-    JournalEntryResponseDTO getJournalEntryById(Integer journalId, Integer userId);
+    JournalEntryResponseDTO getJournalEntryByJournalId(Integer journalId, String email);
 
-    List<JournalEntryResponseDTO> getJournalEntriesByDate(LocalDate entryDate, Integer userId);
+    List<JournalEntryResponseDTO> getAllJournalEntriesByEmail(String email);
 
-    JournalEntryResponseDTO updateJournalEntry(Integer journalId, JournalEntryUpdateRequestDTO journalEntryUpdateRequestDTO, Integer userId);
+    List<JournalEntryResponseDTO> getJournalEntriesByDate(LocalDate entryDate, String email);
 
-    void deleteJournalEntry(Integer journalId, Integer userId);
+    JournalEntryResponseDTO updateJournalEntry(Integer journalId, JournalEntryUpdateRequestDTO journalEntryUpdateRequestDTO, String email);
+
+    void deleteJournalEntry(Integer journalId, String email);
 
 }

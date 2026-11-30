@@ -45,12 +45,12 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
             try {
                 email = jwtTokenUtil.getUsernameFromToken(jwtToken);
-            } catch (
-                    IllegalArgumentException ex) {
-                throw new RuntimeException("Unable to get jwt token");
-            } catch (
-                    ExpiredJwtException ex) {
-                throw new RuntimeException("Jwt token has expired");
+            } catch (IllegalArgumentException ex) {
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unable to get JWT token");
+                return;
+            } catch (ExpiredJwtException ex) {
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "JWT token has expired");
+                return;
             }
         }
 
