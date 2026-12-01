@@ -6,8 +6,8 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "subscriptions")
-public class Subscriptions {
+@Table(name = "subscription")
+public class Subscription {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -27,10 +27,10 @@ public class Subscriptions {
 
     private LocalDate cancelDate;
 
-    public Subscriptions() {
+    public Subscription() {
     }
 
-    public Subscriptions(Integer id, User user, Boolean isSubscribed, Double subscriptionPrice, LocalDate subscriptionStartDate, LocalDate nextBillingDate, LocalDate cancelDate) {
+    public Subscription(Integer id, User user, Boolean isSubscribed, Double subscriptionPrice, LocalDate subscriptionStartDate, LocalDate nextBillingDate, LocalDate cancelDate) {
         this.id = id;
         this.user = user;
         this.isSubscribed = isSubscribed;
