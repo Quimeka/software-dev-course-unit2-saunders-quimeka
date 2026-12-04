@@ -1,0 +1,147 @@
+* {
+    box-sizing: border-box;
+}
+
+.settingsLayout {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 0 !important;
+}
+
+.settingsBar {
+    width: 200px;
+    max-width: 200px;
+    background-color: color-mix(in srgb, var(--bg-button) 50%, transparent);
+    text-align: left;
+    padding: 20px 0px;
+    border-right: 1px dashed var(--bg-barAccent);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+@media only screen and (max-width: 600px) {
+    .settingsBar {
+        width: 60px;
+        max-width: 60px;
+    }
+
+    #themeSelection,
+    #fontSelection {
+        max-width: 100%;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .settingsBar {
+        width: 80px;
+        max-width: 80px;
+    }
+}
+
+.settingsContent {
+    flex: 1;
+    padding: clamp(20px, 4vw, 40px);
+}
+
+
+.settingsBarItem {
+    width: 100%;
+    color: var(--text-primary);
+    display: block;
+    padding: 12px 0px;
+    text-align: left;
+    border: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    float: none;
+    outline: 0
+}
+
+.settingsBarItem:hover {
+    color: var(--text-other) !important;
+    background-color: var(--bg-accent) !important
+}
+
+
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-accent);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--text-primary);
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+/* Rounded sliders */
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+.SupportLegalLinks {
+    display: flex;
+    gap: 15px;
+    align-content: center;
+    width: max-content;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#themeSelection,
+#fontSelection {
+    width: 100%;
+    max-width: 280px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: var(--font-selected);
+    color: var(--text-primary);
+    background-color: var(--bg-modal);
+    border: 2px solid var(--bg-accent);
+    border-radius: 6px;
+}
+
+#themeSelection option,
+#fontSelection option {
+    background-color: var(--bg-modal);
+    color: var(--text-primary);
+    padding: 10px;
+}
