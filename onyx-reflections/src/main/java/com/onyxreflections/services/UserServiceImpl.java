@@ -15,11 +15,13 @@ public class UserServiceImpl implements UserService {
 
     private final ModelMapper modelMapper;
     private final UserRepository userRepository;
+    private final SubscriptionService subscriptionService;
     private final PasswordEncoder encoder;
 
-    public UserServiceImpl(ModelMapper modelMapper, UserRepository userRepository, PasswordEncoder encoder) {
+    public UserServiceImpl(ModelMapper modelMapper, UserRepository userRepository, SubscriptionService subscriptionService, PasswordEncoder encoder) {
         this.modelMapper = modelMapper;
         this.userRepository = userRepository;
+        this.subscriptionService = subscriptionService;
         this.encoder = encoder;
     }
 
@@ -105,6 +107,8 @@ public class UserServiceImpl implements UserService {
             user.setFont("Georgia");
         }
         user = userRepository.save(user);
+
+        subscriptionService.createSubscription(user);
 
         return mapToUserDTO(user);
     }
