@@ -1,5 +1,6 @@
 package com.onyxreflections.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
@@ -28,6 +29,10 @@ public class User {
     private String theme;
 
     private String font;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private Subscription subscription;
 
     //theme is selected for the user and font is selected for the new user.
     public User() {
@@ -99,5 +104,13 @@ public class User {
 
     public void setFont(String font) {
         this.font = font;
+    }
+
+    public Subscription getSubscription() {
+        return subscription;
+    }
+
+public void setSubscription(Subscription subscription) {
+        this.subscription = subscription;
     }
 }
