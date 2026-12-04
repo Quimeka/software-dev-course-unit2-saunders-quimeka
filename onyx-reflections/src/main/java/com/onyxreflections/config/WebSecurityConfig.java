@@ -27,8 +27,6 @@ public class WebSecurityConfig {
         return httpSecurity.csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(authorize -> authorize
-                        // Allow all GET requests
-                        .requestMatchers(HttpMethod.GET, "/**").permitAll()
 
                         // Allow specific POST requests
                         .requestMatchers(HttpMethod.POST, "/api/users/login").permitAll()
