@@ -48,19 +48,14 @@ public class SubscriptionImpl implements SubscriptionService {
     public SubscriptionResponseDTO updateSubscription(String email) {
         User user = validateUserExists(email);
         Subscription subscription = validateSubscriptionExists(user);
-        if (subscription.getSubscribed()) {
-            subscription.setSubscribed(false);
-            subscription.setSubscriptionPrice(0.00);
-            subscription.setNextBillingDate(null);
-            subscription.setCancelDate(LocalDate.now());
-        } else {
+        if (!subscription.getSubscribed()) {
             subscription.setSubscribed(true);
             subscription.setSubscriptionPrice(9.99);
             subscription.setSubscriptionStartDate(LocalDate.now());
             subscription.setNextBillingDate(LocalDate.now().plusMonths(1));
             subscription.setCancelDate(null);
+            subscription = subscriptionRepository.save(subscription);
         }
-        subscription = subscriptionRepository.save(subscription);
         return modelMapper.map(subscription, SubscriptionResponseDTO.class);
     }
 
