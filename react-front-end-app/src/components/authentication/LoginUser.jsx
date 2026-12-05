@@ -1,10 +1,14 @@
-import { useState } from 'react';
-import verifyUserLogin from './verifyUserLogin.js';
+import { useState, useContext } from 'react';
+import { getUserByEmail, getSubscription } from '../../services/userService.js';
+import { AuthContext } from '../../context/AuthContext.jsx';
+import { requestLogin } from '../../services/authService.js';
+import { setTokenInStorage, setEmailInStorage } from '../../services/storageService.js';
 import { useNavigate, Link } from 'react-router';
 import ModalWindow from '../common/ModalWindow.jsx';
 
 function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow }) {
     const navigate = useNavigate();
+    const { setAuth } = useContext(AuthContext);
 
     const [formData, setFormData] = useState({
         userEmail: "",
@@ -19,11 +23,18 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        //check user input and provide an error message to the user. 
-        if (!formData.userEmail || !formData.userPassword) {
-            setMessage("Please fill out all fields.");
+        //check user email input and provide an error message to the user. 
+        if (!formData.userEmail) {
+            setMessage("Please enter your email.");
+            setShowModalWindow(true);
+            return;
+        }
+
+        //check user password input and provide an error message to the user. 
+        if (!formData.userPassword) {
+            setMessage("Please enter your password.");
             setShowModalWindow(true);
             return;
         }
@@ -39,27 +50,49 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
         }
 
         //check for login credentials and provide an error message to the user. 
-        const loggedUser = verifyUserLogin(formData.userEmail, formData.userPassword);
+        try {
+            const email = formData.userEmail.trim();
+            const response = await requestLogin({
+                email: email,
+                password: formData.userPassword,
+            });
 
-        if (!loggedUser) {
+            if (response?.status === 200) {
+                const { token } = response.data;
+                setTokenInStorage(token);
+                setEmailInStorage(email);
+                setAuth({ token, email, isAuthenticated: true });
+
+                const userDetailsResponse = await getUserByEmail(email);
+                if (userDetailsResponse?.status === 200) {
+                    const loggedUser = userDetailsResponse.data;
+
+                    //fetch subscription status for the logged-in user
+                    const subscriptionResponse = await getSubscription();
+                    const userSubscriptionData = subscriptionResponse.data;
+
+
+
+                    //log in the user, set prop values for application use. 
+                    setCurrentUser(loggedUser.id);
+                    setIsSubscribed(userSubscriptionData.subscribed);
+                    const userFirstName = loggedUser.firstName;
+                    setFirstName(userFirstName);
+                    navigate('/mood')
+                    setMessage(`Welcome back, ${userFirstName}!`);
+                    setShowModalWindow(true);
+
+                    setFormData({
+                        userEmail: "",
+                        userPassword: "",
+                    });
+                }
+            }
+        } catch (error) {
+            console.error(error);
             setMessage("Invalid email or password.");
             setShowModalWindow(true);
-            return;
         }
-
-        //log in the user, set prop values for application use. 
-        setCurrentUser(loggedUser.userId);
-        setIsSubscribed(loggedUser.userSubscribed);
-        const userFirstName = loggedUser.userFirst;
-        setFirstName(userFirstName);
-        navigate('/mood')
-        setMessage(`Welcome back, ${userFirstName}!`);
-        setShowModalWindow(true);
-
-        setFormData({
-            userEmail: "",
-            userPassword: "",
-        });
     }
 
     return (

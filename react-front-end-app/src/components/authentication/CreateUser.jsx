@@ -1,13 +1,14 @@
-import { useState } from 'react';
-import createUser from './CreateUser.js';
-import isEmailAvailable from './isEmailAvailable.js';
+import { useState, useContext } from 'react';
+import { AuthContext } from '../../context/AuthContext.jsx';
+import { requestRegistration, requestLogin } from '../../services/authService.js';
+import { setTokenInStorage, setEmailInStorage } from '../../services/storageService.js';
 import { useNavigate, Link } from 'react-router';
 import ModalWindow from '../common/ModalWindow.jsx';
 import { CREATE_USER_FIELDS } from '../common/userGlobals.js';
-import enrollSubscription from '../settings/AccountManagement/SubscriptionManagement/enrollSubscription.js';
 
-export default function CreateUser({ setIsSubscribed, currentUser, setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow }) {
+export default function CreateUser({setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow }) {
   const navigate = useNavigate();
+  const { setAuth } = useContext(AuthContext);
 
   const [formData, setFormData] = useState({
     userFirst: "",
@@ -25,7 +26,7 @@ export default function CreateUser({ setIsSubscribed, currentUser, setCurrentUse
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
     //check for any empty required fields and provide an error message to the user. 
@@ -35,8 +36,8 @@ export default function CreateUser({ setIsSubscribed, currentUser, setCurrentUse
       return;
     }
 
-    const isFirstNameValid = /^[A-Za-z]+$/.test(formData.userFirst.trim());
-    const isLastNameValid = /^[A-Za-z]+$/.test(formData.userLast.trim());
+    const isFirstNameValid = /^[A-Za-z]{2,}$/.test(formData.userFirst.trim());
+    const isLastNameValid = /^[A-Za-z]{2,}$/.test(formData.userLast.trim());
 
     if (!isFirstNameValid && isLastNameValid) {
       setMessage("Please enter a valid first name");
@@ -68,13 +69,6 @@ export default function CreateUser({ setIsSubscribed, currentUser, setCurrentUse
       return;
     }
 
-    //check for existing user account. and provide an error message to the user. 
-    if (!isEmailAvailable(formData.userEmail)) {
-      setMessage("Email address already registered. Please try again.");
-      setShowModalWindow(true);
-      setFormData({ userFirst: formData.userFirst, userLast: formData.userLast, userEmail: "", userPassword: "" });
-      return;
-    }
     //check for valid password for security purposes.
     const isPasswordValid = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(formData.userPassword.trim());
 
@@ -86,17 +80,49 @@ export default function CreateUser({ setIsSubscribed, currentUser, setCurrentUse
     }
 
     //create new user account, set prop values for application use. 
-    const newUserCreated = createUser(formData.userFirst.trim(), formData.userLast.trim(), formData.userEmail.trim(), formData.userPassword.trim());
-    setCurrentUser(newUserCreated);
-    enrollSubscription(currentUser);
-    setIsSubscribed(newUserCreated.userSubscribed);
     const userFirstNameTrim = formData.userFirst.trim();
     const capitalizedFirstName = userFirstNameTrim.charAt(0).toUpperCase() + userFirstNameTrim.slice(1).toLowerCase();
-    setFirstName(capitalizedFirstName);
-    setMessage(`Welcome to the Onxy Reflections community, ${capitalizedFirstName}!`);
-    navigate('/mood')
-    setShowModalWindow(true);
-    setFormData({ userFirst: "", userLast: "", userEmail: "", userPassword: "" });
+    const userLastNameTrim = formData.userLast.trim();
+    const capitalizedLastName = userLastNameTrim.charAt(0).toUpperCase() + userLastNameTrim.slice(1).toLowerCase();
+    const email = formData.userEmail.trim();
+    const password = formData.userPassword.trim();
+
+    try {
+      const registerResponse = await requestRegistration({
+        firstName: capitalizedFirstName,
+        lastName: capitalizedLastName,
+        email: email,
+        password: password,
+      });
+
+      if (registerResponse?.status === 201) {
+        const newUserCreated = registerResponse.data;
+
+        const loginResponse = await requestLogin({
+          email: email,
+          password: password,
+        });
+
+        if (loginResponse?.status === 200) {
+          const { token } = loginResponse.data;
+          setTokenInStorage(token);
+          setEmailInStorage(email);
+          setAuth({ token, email, isAuthenticated: true });
+
+          setCurrentUser(newUserCreated.id);
+          setFirstName(capitalizedFirstName);
+          setMessage(`Welcome to the Onyx Reflections community, ${capitalizedFirstName}!`);
+          navigate('/mood')
+          setShowModalWindow(true);
+          setFormData({ userFirst: "", userLast: "", userEmail: "", userPassword: "" });
+        }
+      }
+    } catch (error) {
+      console.error(error);
+      setMessage(error.response?.data?.message || "Email address already registered. Please try again.");
+      setShowModalWindow(true);
+      setFormData({ userFirst: formData.userFirst, userLast: formData.userLast, userEmail: "", userPassword: "" });
+    }
   }
 
   return (
