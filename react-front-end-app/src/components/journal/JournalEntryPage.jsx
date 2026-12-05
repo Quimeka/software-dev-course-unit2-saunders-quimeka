@@ -1,15 +1,13 @@
 import { useState, useEffect } from 'react';
-import { loggedJournalEntries, MOOD_PROMPTS } from '../common/userGlobals.js';
+import { MOOD_PROMPTS } from '../common/userGlobals.js';
 import { useNavigate } from 'react-router';
 import SubmitGoBack from '../common/SubmitGoBack.jsx';
 import ModalWindow from '../common/ModalWindow.jsx';
-import registerFullJournalEntry from './registerFullJournalEntry.js';
+import { addNewJournalEntry, getAllJournalEntries } from '../../services/journalService.js';
 import setText from './setTextForEntries.js';
 import { getDate } from '../common/getTodaysDate.js';
-import getUserInfo from '../authentication/getUserInfo.js';
 
-
-function JournalEntryPage({ setIsSubscribed, currentUser, userJournalEntry, setUserJournalEntry, moodData, setMoodData, depthData, setDepthData, firstName, message, setMessage, showModalWindow, setShowModalWindow, setJournalUpdate }) {
+function JournalEntryPage({ currentUser, userJournalEntry, setUserJournalEntry, moodData, setMoodData, depthData, setDepthData, firstName, message, setMessage, showModalWindow, setShowModalWindow, setJournalUpdate }) {
     const navigate = useNavigate();
     const [entryMode, setEntryMode] = useState(null);
     //establish prop for prompts
@@ -26,10 +24,7 @@ function JournalEntryPage({ setIsSubscribed, currentUser, userJournalEntry, setU
             navigate('/');
             return;
         }
-        const subscription = getUserInfo(currentUser).userSubscribed;
-        setIsSubscribed(subscription);
-
-    }, [currentUser, navigate, setIsSubscribed]);
+    }, [currentUser, navigate]);
 
     const handleJournalTypeChange = (e) => {
         setUserJournalEntry(e.target.value);
@@ -42,7 +37,7 @@ function JournalEntryPage({ setIsSubscribed, currentUser, userJournalEntry, setU
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setMessage("");
         let finalEntry = "";
@@ -56,7 +51,7 @@ function JournalEntryPage({ setIsSubscribed, currentUser, userJournalEntry, setU
             finalEntry = userJournalEntry;
 
         } else if (depthData === "2") {
-            //clean up responses and combine into string for logged journals push.
+            //clean up responses and combine into string for database entry.
             const prompt1Clean = (promptAnswers.q1 || "").trim();
             const prompt2Clean = (promptAnswers.q2 || "").trim();
             const prompt3Clean = (promptAnswers.q3 || "").trim();
@@ -79,22 +74,39 @@ ${promptsForToday[3]}
 ${prompt4Clean || "No answer provided."}`;
         }
 
-        registerFullJournalEntry(currentUser, moodData, depthData, finalEntry);
-        //update global props to ensure logged journals remains accurate for application
-        setJournalUpdate([...loggedJournalEntries]);
+        try {
+            const today = new Date().toLocaleDateString('en-CA');
+            const response = await addNewJournalEntry({
+                entryText: finalEntry,
+                mood: moodData,
+                depth: depthData,
+                entryDate: today,
+            });
 
-        //clear global props
-        setUserJournalEntry("");
-        setDepthData(null);
-        setMoodData(null);
-        setPromptAnswers({
-            q1: "",
-            q2: "",
-            q3: "",
-            q4: ""
-        });
+            if (response?.status === 201) {
+                const allJournalEntriesResponse = await getAllJournalEntries();
+                if (allJournalEntriesResponse?.status === 200) {
+                    setJournalUpdate(allJournalEntriesResponse.data);
+                }
 
-        navigate('/calendar');
+                //clear global props
+                setUserJournalEntry("");
+                setDepthData(null);
+                setMoodData(null);
+                setPromptAnswers({
+                    q1: "",
+                    q2: "",
+                    q3: "",
+                    q4: ""
+                });
+
+                navigate('/calendar');
+            }
+        } catch (error) {
+            console.error(error);
+            setMessage("We're sorry, but we couldn't save your journal entry. Please try again.");
+            setShowModalWindow(true);
+        }
     };
 
     const formattedDateDisplay = getDate();
