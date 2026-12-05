@@ -7,7 +7,7 @@ import { setTokenInStorage, setEmailInStorage } from '../../services/storageServ
 import { useNavigate, Link } from 'react-router';
 import ModalWindow from '../common/ModalWindow.jsx';
 
-function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow }) {
+function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow, setTheme, setFont }) {
     const navigate = useNavigate();
     const { setAuth } = useContext(AuthContext);
 
@@ -76,6 +76,8 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
 
                     //log in the user, set prop values for application use. 
                     setCurrentUser(loggedUser.id);
+                    setTheme(loggedUser.theme);
+                    setFont(loggedUser.font);
                     setIsSubscribed(userSubscriptionData.subscribed);
                     const userFirstName = loggedUser.firstName;
                     setFirstName(userFirstName);
