@@ -1,19 +1,49 @@
-import { useState } from 'react';
-import registerContactUs from './registerContactUs.js';
-import getUserInfo from '../authentication/getUserInfo.js';
+import { useState, useEffect, useContext } from 'react';
+import { AuthContext } from '../../context/AuthContext.jsx';
+import { getUserByEmail } from '../../services/userService.js';
+import { addNewContactMessage } from '../../services/contactMessageService.js';
+import { useNavigate } from 'react-router';
 import ModalWindow from '../common/ModalWindow.jsx';
 import { getDate } from '../common/getTodaysDate.js';
 
 function ContactUs({ currentUser, message, setMessage, showModalWindow, setShowModalWindow }) {
-    const userInformation = getUserInfo(currentUser);
+    const navigate = useNavigate();
+    const { auth } = useContext(AuthContext);
 
-    let [formData, setFormData] = useState({
-        id: userInformation.userId,
-        name: userInformation.userFirst + ' ' + userInformation.userLast,
-        email: userInformation.userEmail,
+    const [formData, setFormData] = useState({
+        id: currentUser || "",
+        name: "",
+        email: auth?.email || "",
         contactMessage: "",
-
     });
+
+    useEffect(() => {
+        if (!currentUser) {
+            navigate('/');
+            return;
+        }
+
+        const getUserDetails = async () => {
+            try {
+                if (auth?.email) {
+                    const response = await getUserByEmail(auth.email);
+                    if (response?.status === 200) {
+                        const user = response.data;
+                        setFormData((prevData) => ({
+                            ...prevData,
+                            id: user.id,
+                            name: `${user.firstName} ${user.lastName}`,
+                            email: user.email,
+                        }));
+                    }
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        getUserDetails();
+    }, [currentUser, auth, navigate]);
 
     const handleChange = (e) => {
         const value = e.target.value;
@@ -23,26 +53,34 @@ function ContactUs({ currentUser, message, setMessage, showModalWindow, setShowM
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setMessage("");
 
-        if (!formData.contactMessage) {
+        if (!formData.contactMessage.trim()) {
             setMessage("Please be sure to leave us a message!");
             setShowModalWindow(true);
             return;
         }
 
-        registerContactUs(userInformation.userId, formData.contactMessage);
+        try {
+            const response = await addNewContactMessage({
+                messageText: formData.contactMessage.trim(),
+            });
 
-        setMessage(`Submitted. Thank you!`);
-        setShowModalWindow(true);
+            if (response?.status === 201) {
+                setMessage(`Submitted. Thank you!`);
+                setShowModalWindow(true);
 
-        setFormData((prevData) => ({
-            ...prevData,
-            contactMessage: "",
-        }));
-
+                setFormData((prevData) => ({
+                    ...prevData,
+                    contactMessage: "",
+                }));
+            }
+        } catch (error) {
+            setMessage("We're sorry, but we couldn't submit your message. Please try again.");
+            setShowModalWindow(true);
+        }
     };
 
     return (

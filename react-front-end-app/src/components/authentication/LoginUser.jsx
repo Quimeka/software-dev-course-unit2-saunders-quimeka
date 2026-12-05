@@ -1,5 +1,6 @@
 import { useState, useContext } from 'react';
-import { getUserByEmail, getSubscription } from '../../services/userService.js';
+import { getUserByEmail } from '../../services/userService.js';
+import { getSubscription } from '../../services/subscriptionService.js';
 import { AuthContext } from '../../context/AuthContext.jsx';
 import { requestLogin } from '../../services/authService.js';
 import { setTokenInStorage, setEmailInStorage } from '../../services/storageService.js';
