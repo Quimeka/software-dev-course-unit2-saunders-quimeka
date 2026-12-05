@@ -4,9 +4,9 @@ import './mood-custom-calendar.css';
 import { useNavigate } from 'react-router';
 import JournalReview from '../journal/JournalReview.jsx';
 import { MOOD_OPTIONS } from '../common/userGlobals.js';
-import getUserInfo from '../authentication/getUserInfo.js';
+import { getAllJournalEntries } from '../../services/journalService.js';
 
-export default function CalendarPage({ isSubscribed, setIsSubscribed, currentUser, date, setDate, message, setMessage, showModalWindow, setShowModalWindow, journalUpdate, setJournalUpdate, entryData, setEntryData }) {
+export default function CalendarPage({ isSubscribed, setIsSubscribed, currentUser, date, setDate, firstName, message, setMessage, showModalWindow, setShowModalWindow, journalUpdate, setJournalUpdate, entryData, setEntryData }) {
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -14,10 +14,20 @@ export default function CalendarPage({ isSubscribed, setIsSubscribed, currentUse
             navigate('/');
             return;
         }
-        const subscription = getUserInfo(currentUser).userSubscribed;
-        setIsSubscribed(subscription);
 
-    }, [currentUser, navigate, setIsSubscribed]);
+        const fetchEntries = async () => {
+            try {
+                const response = await getAllJournalEntries();
+                if (response?.status === 200) {
+                    setJournalUpdate(response.data);
+                }
+            } catch (error) {
+                setJournalUpdate([]);
+            }
+        };
+
+        fetchEntries();
+    }, [currentUser, navigate, setJournalUpdate]);
 
     const handleDateClick = (selectedDate) => {
         setDate(selectedDate);
@@ -29,9 +39,10 @@ export default function CalendarPage({ isSubscribed, setIsSubscribed, currentUse
             const month = String(date.getMonth() + 1).padStart(2, '0');
             const day = String(date.getDate()).padStart(2, '0');
             const year = date.getFullYear();
-            const tileDate = `${month}-${day}-${year}`;
+            // Format the date as YYYY-MM-DD to match the entryDate format
+            const tileDate = `${year}-${month}-${day}`;
 
-            const latestMood = journalUpdate.findLast(entry => entry.userId === currentUser && entry.date === tileDate)?.mood;
+            const latestMood = (journalUpdate || []).findLast(entry => entry.entryDate === tileDate)?.mood;
 
             if (latestMood) {
                 return `mood_${latestMood}`;
@@ -72,7 +83,7 @@ export default function CalendarPage({ isSubscribed, setIsSubscribed, currentUse
                 {showModalWindow && (
                     <div className="modal-overlay" onClick={() => setShowModalWindow(false)}>
                         <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-                            <JournalReview isSubscribed={isSubscribed} setIsSubscribed={setIsSubscribed} currentUser={currentUser} date={date} journalUpdate={journalUpdate} setJournalUpdate={setJournalUpdate} entryData={entryData} setEntryData={setEntryData} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} />
+                            <JournalReview isSubscribed={isSubscribed} setIsSubscribed={setIsSubscribed} currentUser={currentUser} date={date} firstName={firstName} journalUpdate={journalUpdate} setJournalUpdate={setJournalUpdate} entryData={entryData} setEntryData={setEntryData} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} />
                             <button className="closeButton" onClick={() => setShowModalWindow(false)}>Close</button>
                         </div>
                     </div>
