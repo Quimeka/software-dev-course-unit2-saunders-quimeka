@@ -1,67 +1,70 @@
 import { useState, useEffect } from 'react';
-import setText from '../journal/setTextForEntries.js';
+import setText, { parseJournalLines } from '../journal/setTextForEntries.js';
 import { useNavigate } from 'react-router';
-import { loggedJournalEntries } from '../common/userGlobals.js';
+import { deleteJournalEntry, getAllJournalEntries } from '../../services/journalService.js';
 import './journal-custom.css';
-import { getDate } from '../common/getTodaysDate.js';
-import getUserInfo from '../authentication/getUserInfo.js';
 
-export default function JournalReview({ isSubscribed, setIsSubscribed, currentUser, date, firstName, journalUpdate, setJournalUpdate, setEntryData, setShowModalWindow }) {
+export default function JournalReview({ isSubscribed, currentUser, date, firstName, journalUpdate, setJournalUpdate, setEntryData, setShowModalWindow }) {
     const navigate = useNavigate();
-
 
     useEffect(() => {
         if (!currentUser) {
             navigate('/');
             return;
         }
-        const subscription = getUserInfo(currentUser).userSubscribed;
-        setIsSubscribed(subscription);
-
-    }, [currentUser, navigate, setIsSubscribed]);
+    }, [currentUser, navigate]);
 
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
     const year = date.getFullYear();
-    const formattedDate = `${month}-${day}-${year}`;
+    const formattedDateDisplay = `${month}-${day}-${year}`;
+    const dateForBackend = `${year}-${month}-${day}`;
 
-    //pull logged journals and filter based on user and date 
-    const entryList = journalUpdate.filter(entry => String(entry.userId) === String(currentUser) && entry.date === formattedDate);
-    const currentDate = getDate();
+    //pull logged journals and filter based on backend entryDate
+    const entryList = (journalUpdate || []).filter(entry => entry.entryDate === dateForBackend);
+    const todaysDate = new Date().toLocaleDateString('en-CA');
 
     //make current date entries editable for user 
-    const showEditButton = formattedDate === currentDate;
+    const showEditButton = dateForBackend === todaysDate;
     const [deletingEntry, setDeletingEntry] = useState(false);
 
-    //delete entries based on user feedback; update logged journal 
-    const handleDelete = (journalItem) => {
-        const updatedEntries = loggedJournalEntries.filter(item => String(item.journalEntryNumber) !== String(journalItem.journalEntryNumber));
-
-        loggedJournalEntries.length = 0;
-        loggedJournalEntries.push(...updatedEntries);
-
-        setJournalUpdate([...updatedEntries]);
+    //delete entries via backend API; refresh journal list
+    const handleDelete = async (journalItem) => {
+        try {
+            setDeletingEntry(true);
+            const response = await deleteJournalEntry(journalItem.journalId);
+            if (response?.status === 204) {
+                const updatedJournalEntriesResponse = await getAllJournalEntries();
+                if (updatedJournalEntriesResponse?.status === 200) {
+                    setJournalUpdate(updatedJournalEntriesResponse.data);
+                }
+            }
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setDeletingEntry(false);
+        }
     };
 
-    //edit entry based on user feedback; update logged journal 
+    //edit entry based on user feedback
     const handleEdit = (journalItem) => {
         setEntryData(journalItem);
-        setJournalUpdate([...loggedJournalEntries]);
         setShowModalWindow(false);
         navigate('/edit-entry');
     }
-    //check entry type; change depth 1,2 to an array; bold questions for depth 3; make current day entries editable 
+    //display journal entries for the selected date format by depth and mood; provide edit and delete options for current date entries.
     return (
         <div className="mainJournal">
-            <h2>Details for {formattedDate}</h2>
+            <h2>Details for {formattedDateDisplay}</h2>
             <div className="modalJournalSection">
                 {entryList.length === 0 ? (
                     <p>No records or journal entries for this day, {firstName}!</p>
                 ) : (
                     entryList.map((item, index) => {
-                        const lines = Array.isArray(item.entry) ? item.entry : [item.entry];
+                        const lines = parseJournalLines(item.depth, item.entryText);
+
                         return (
-                            <div key={item.journalEntryNumber || index} className="journalEntryCard">
+                            <div key={item.journalId || index} className="journalEntryCard">
                                 <h3>Session #{index + 1}</h3>
                                 <p className="modalEntryData"><strong>Mood:</strong> {setText("mood", item.mood)}</p>
                                 <p className="modalEntryData"><strong>Preference:</strong> {setText("depth", item.depth)}</p>
@@ -77,9 +80,9 @@ export default function JournalReview({ isSubscribed, setIsSubscribed, currentUs
                                     ))}
                                 </div>
                                 {showEditButton && !isSubscribed &&
-                                    <button className="editButton" type="button" disabled={deletingEntry} onClick={() => handleEdit(item)}>Edit</button >}
+                                    <button className="editButton" type="button" disabled={deletingEntry} onClick={() => handleEdit(item)}>Edit</button>}
                                 {isSubscribed &&
-                                    <button className="editButton" type="button" disabled={deletingEntry} onClick={() => handleEdit(item)}>Edit</button >}
+                                    <button className="editButton" type="button" disabled={deletingEntry} onClick={() => handleEdit(item)}>Edit</button>}
                                 <button className="deleteButton" type="button" disabled={deletingEntry} onClick={() => handleDelete(item)}>Delete Session #{index + 1}</button>
                             </div>
                         );

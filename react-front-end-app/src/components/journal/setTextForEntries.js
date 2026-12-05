@@ -10,3 +10,15 @@ export default function setText(type, entry) {
         return(DEPTH_OPTIONS.find(option => option.value === entry)?.choiceText);
     }
 }
+
+export function parseJournalLines(depth, entryText) {
+    if (!entryText) {
+        return [];
+    }
+
+    if (String(depth) === "2") {
+        return entryText.split('\n').filter(paragraph => paragraph.trim() !== '');
+    }
+
+    return [entryText];
+}

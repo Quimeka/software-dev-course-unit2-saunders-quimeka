@@ -3,23 +3,23 @@ import { MOOD_PROMPTS } from '../common/userGlobals.js';
 import { useNavigate } from 'react-router';
 import SubmitGoBack from '../common/SubmitGoBack.jsx';
 import ModalWindow from '../common/ModalWindow.jsx';
-import updateFullJournalEntry from './updateFullJournalEntry.js';
-import setText from './setTextForEntries.js';
-import { getDate } from '../common/getTodaysDate.js';
-import getUserInfo from '../authentication/getUserInfo.js';
+import { updateJournalEntry, getAllJournalEntries } from '../../services/journalService.js';
+import setText, { parseJournalLines} from './setTextForEntries.js';
 
-
-function UpdateJournalEntryPage({ setIsSubscribed, currentUser, setUserJournalEntry, firstName, message, setMessage, showModalWindow, entryData, setShowModalWindow, setJournalUpdate }) {
+function UpdateJournalEntryPage({ currentUser, setUserJournalEntry, firstName, message, setMessage, showModalWindow, entryData, setShowModalWindow, setJournalUpdate }) {
     const navigate = useNavigate();
-    const [entryMode, setEntryMode] = useState(entryData.depth);
-    const [initialEntry, setInitialEntry] = useState(entryData.entry || " ");
+    const [entryMode] = useState(entryData.depth);
+    const [initialEntry, setInitialEntry] = useState(entryData.entryText || "");
+
+    const entryLines = parseJournalLines(entryData.depth, entryData.entryText);
+
     //establish prop for prompts
     const [promptAnswers, setPromptAnswers] = useState(
         {
-            q1: entryData.entry[1],
-            q2: entryData.entry[3],
-            q3: entryData.entry[5],
-            q4: entryData.entry[7],
+            q1: entryLines[1] || "",
+            q2: entryLines[3] || "",
+            q3: entryLines[5] || "",
+            q4: entryLines[7] || "",
         });
 
     useEffect(() => {
@@ -27,11 +27,7 @@ function UpdateJournalEntryPage({ setIsSubscribed, currentUser, setUserJournalEn
             navigate('/');
             return;
         }
-
-        const subscription = getUserInfo(currentUser).userSubscribed;
-        setIsSubscribed(subscription);
-
-    }, [currentUser, navigate, setIsSubscribed]);
+    }, [currentUser, navigate]);
 
     const handleJournalTypeChange = (e) => {
         setInitialEntry(e.target.value);
@@ -44,7 +40,7 @@ function UpdateJournalEntryPage({ setIsSubscribed, currentUser, setUserJournalEn
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setMessage("");
         let finalEntry = "";
@@ -82,23 +78,34 @@ ${promptsForToday[3]}
 ${prompt4Clean || "No answer provided."}`;
         }
 
-        const newJournalArray = updateFullJournalEntry(entryData, finalEntry);
-        //update global props to ensure logged journals remains accurate for application
-        setJournalUpdate(newJournalArray);
+        try {
+            const response = await updateJournalEntry(entryData.journalId, {
+                entryText: finalEntry
+            });
 
-        //clear global props
-        setUserJournalEntry("");
-        setPromptAnswers({
-            q1: "",
-            q2: "",
-            q3: "",
-            q4: ""
-        });
+            if (response?.status === 200) {
+                const updatedJournalEntriesResponse = await getAllJournalEntries();
+                if (updatedJournalEntriesResponse?.status === 200) {
+                    setJournalUpdate(updatedJournalEntriesResponse.data);
+                }
 
-        navigate('/calendar');
+                //clear global props
+                setUserJournalEntry("");
+                setPromptAnswers({
+                    q1: "",
+                    q2: "",
+                    q3: "",
+                    q4: ""
+                });
+
+                navigate('/calendar');
+            }
+        } catch (error) {
+            console.error(error);
+            setMessage("We're sorry, but we couldn't save your journal entry. Please try again.");
+            setShowModalWindow(true);
+        }
     };
-
-    const formattedDateDisplay = getDate();
 
     const todayMoodDisplay = setText("mood", entryData.mood);
     const todayDepthDisplay = setText("depth", entryData.depth);
@@ -113,7 +120,7 @@ ${prompt4Clean || "No answer provided."}`;
                 <p><strong>Your Space Today: </strong>{todayMoodDisplay}</p>
                 <p><strong>Your Reflection Style: </strong>{todayDepthDisplay}</p>
 
-                <p><strong>Entry Date:</strong> {entryData.date}</p>
+                <p><strong>Entry Date:</strong> {entryData.entryDate}</p>
 
                 {showModalWindow && (
                     <ModalWindow
