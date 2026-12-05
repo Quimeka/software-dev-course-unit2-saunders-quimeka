@@ -3,23 +3,16 @@ import { useNavigate } from 'react-router';
 import SubmitGoBack from '../common/SubmitGoBack.jsx';
 import ModalWindow from '../common/ModalWindow.jsx';
 import { MOOD_OPTIONS } from '../common/userGlobals.js';
-import getUserInfo from '../authentication/getUserInfo.js';
 
-
-function UserMood({ setIsSubscribed, currentUser, moodData, setMoodData, firstName, message, setMessage, showModalWindow, setShowModalWindow }) {
+function UserMood({ currentUser, moodData, setMoodData, firstName, message, setMessage, showModalWindow, setShowModalWindow }) {
   const navigate = useNavigate();
-
 
   useEffect(() => {
     if (!currentUser) {
       navigate('/');
       return;
     }
-
-    const subscription = getUserInfo(currentUser).userSubscribed;
-    setIsSubscribed(subscription);
-
-  }, [currentUser, navigate, setIsSubscribed]);
+  }, [currentUser, navigate]);
 
   useEffect(() => {
     setMoodData(null);

@@ -4,9 +4,8 @@ import SubmitGoBack from '../common/SubmitGoBack.jsx';
 import ModalWindow from '../common/ModalWindow.jsx';
 import { DEPTH_OPTIONS, loggedJournalEntries } from '../common/userGlobals.js';
 import registerFullJournalEntry from '../journal/registerFullJournalEntry.js';
-import getUserInfo from '../authentication/getUserInfo.js';
 
-function UserDepth({ setIsSubscribed, currentUser, moodData, depthData, setDepthData, firstName, message, setMessage, showModalWindow, setShowModalWindow, setJournalUpdate }) {
+function UserDepth({currentUser, moodData, depthData, setDepthData, firstName, message, setMessage, showModalWindow, setShowModalWindow, setJournalUpdate }) {
   const navigate = useNavigate();
 
 
@@ -16,10 +15,7 @@ function UserDepth({ setIsSubscribed, currentUser, moodData, depthData, setDepth
       return;
     }
 
-    const subscription = getUserInfo(currentUser).userSubscribed;
-    setIsSubscribed(subscription);
-
-  }, [currentUser, navigate, setIsSubscribed]);
+  }, [currentUser, navigate]);
 
   useEffect(() => {
     setDepthData(null);
