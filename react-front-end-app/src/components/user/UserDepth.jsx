@@ -2,19 +2,17 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import SubmitGoBack from '../common/SubmitGoBack.jsx';
 import ModalWindow from '../common/ModalWindow.jsx';
-import { DEPTH_OPTIONS, loggedJournalEntries } from '../common/userGlobals.js';
-import registerFullJournalEntry from '../journal/registerFullJournalEntry.js';
+import { DEPTH_OPTIONS } from '../common/userGlobals.js';
+import { addNewJournalEntry } from '../../services/journalService.js';
 
 function UserDepth({currentUser, moodData, depthData, setDepthData, firstName, message, setMessage, showModalWindow, setShowModalWindow, setJournalUpdate }) {
   const navigate = useNavigate();
-
 
   useEffect(() => {
     if (!currentUser) {
       navigate('/');
       return;
     }
-
   }, [currentUser, navigate]);
 
   useEffect(() => {
@@ -25,7 +23,7 @@ function UserDepth({currentUser, moodData, depthData, setDepthData, firstName, m
     setDepthData(e.target.value);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
 
@@ -38,13 +36,31 @@ function UserDepth({currentUser, moodData, depthData, setDepthData, firstName, m
 
     //manually add user journal log for tracking purposes post-submission
     if (depthData === "3") {
-      registerFullJournalEntry(currentUser, moodData, depthData, `No journal data available.`);
-      setJournalUpdate([...loggedJournalEntries]);
-      navigate('/calendar');
+      try {
+        const today = new Date().toLocaleDateString('en-CA');
+        const response = await addNewJournalEntry({
+          entryText: "No journal data available.",
+          mood: moodData,
+          depth: depthData,
+          entryDate: today,
+        });
+
+        if (response?.status === 201) {
+          if (setJournalUpdate) {
+            setJournalUpdate((prev) => !prev);
+          }
+          navigate('/calendar');
+        }
+      } catch (error) {
+        console.error(error);
+        setMessage("Unable to save your mood log. Please try again.");
+        setShowModalWindow(true);
+      }
     } else {
       navigate('/journal-entry');
     }
   };
+
   //display depth options to user and process input via submittal.
   return (
     <div className="main">
