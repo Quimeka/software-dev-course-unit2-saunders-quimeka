@@ -1,25 +1,24 @@
 import { useEffect, useState } from "react";
 import { Routes, Route, Navigate } from "react-router";
 
-import Home from "./components/common/Home.jsx";
-import LoginUser from "./components/authentication/LoginUser.jsx";
-import CreateUser from "./components/authentication/CreateUser.jsx";
-import UserMood from "./components/user/UserMood.jsx";
-import UserDepth from "./components/user/UserDepth.jsx";
-import JournalEntryPage from "./components/journal/JournalEntryPage.jsx";
-import CalendarPage from "./components/calendar/CalendarPage.jsx";
-import ContactUs from "./components/contact/ContactUs.jsx";
-import Header from "./components/common/Header.jsx";
-import Footer from "./components/common/Footer.jsx";
-import JournalReview from "./components/journal/JournalReview.jsx";
-import { loggedJournalEntries } from "./components/common/userGlobals.js";
-import UpdateJournalEntryPage from "./components/journal/updateJournalEntry.jsx";
-import Settings from "./components/settings/settings.jsx";
-import AccountInformation from "./components/settings/AccountManagement/AccountInformation.jsx";
-import AppearanceDisplay from "./components/settings/AppearanceDisplay.jsx";
-import SupportLegal from "./components/settings/SupportLegal.jsx";
-import SecurityPrivacy from "./components/settings/SecurityPrivacy.jsx";
-import AboutUs from "./components/common/AboutUs.jsx";
+import Home from "@components/pages/Home.jsx";
+import LoginUser from "@components/pages/authentication/LoginUser.jsx";
+import CreateUser from "@components/pages/authentication/CreateUser.jsx";
+import UserMood from "@components/pages/user/UserMood.jsx";
+import UserDepth from "@components/pages/user/UserDepth.jsx";
+import JournalEntryPage from "@components/pages/journal/JournalEntryPage.jsx";
+import CalendarPage from "@components/pages/calendar/CalendarPage.jsx";
+import ContactUs from "@components/pages/ContactUs.jsx";
+import Header from "@components/layout/Header.jsx";
+import Footer from "@components/layout/Footer.jsx";
+import JournalReview from "@components/pages/journal/JournalReview.jsx";
+import UpdateJournalEntryPage from "@components/pages/journal/updateJournalEntry.jsx";
+import Settings from "@components/pages/settings.jsx";
+import AccountInformation from "@components/pages/accountManagement/AccountInformation.jsx";
+import AppearanceDisplay from "@components/pages/AppearanceDisplay.jsx";
+import SupportLegal from "@components/pages/SupportLegal.jsx";
+import SecurityPrivacy from "@components/pages/SecurityPrivacy.jsx";
+import AboutUs from "@components/pages/AboutUs.jsx";
 
 function App() {
 
@@ -32,11 +31,11 @@ function App() {
   const [date, setDate] = useState(new Date());
   const [showModalWindow, setShowModalWindow] = useState(false);
   const [message, setMessage] = useState("");
-  const [journalUpdate, setJournalUpdate] = useState(loggedJournalEntries);
+  const [journalUpdate, setJournalUpdate] = useState([]);
   const [entryData, setEntryData] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "default");
-  const [font, setFont] = useState(localStorage.getItem("font") || "default");
+  const [font, setFont] = useState(localStorage.getItem("font") || "Georgia");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -59,13 +58,13 @@ function App() {
       <Routes>
         <Route path="/" element={
           <Home>
-            <LoginUser setIsSubscribed={setIsSubscribed} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} />
+            <LoginUser setIsSubscribed={setIsSubscribed} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} setTheme={setTheme} setFont={setFont} />
           </Home>
         } />
 
         <Route path="/login" element={
           <Home>
-            <LoginUser setIsSubscribed={setIsSubscribed} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} />
+            <LoginUser setIsSubscribed={setIsSubscribed} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} setTheme={setTheme} setFont={setFont} />
           </Home>
         } />
 
