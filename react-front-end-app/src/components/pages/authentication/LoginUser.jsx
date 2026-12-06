@@ -1,9 +1,9 @@
 import { useState, useContext } from 'react';
-import { getUserByEmail } from '../../services/userService.js';
-import { getSubscription } from '../../services/subscriptionService.js';
-import { AuthContext } from '../../context/AuthContext.jsx';
-import { requestLogin } from '../../services/authService.js';
-import { setTokenInStorage, setEmailInStorage } from '../../services/storageService.js';
+import { getUserByEmail } from '../../../services/userService.js';
+import { getSubscription } from '../../../services/subscriptionService.js';
+import { AuthContext } from '../../../context/AuthContext.jsx';
+import { requestLogin } from '../../../services/authService.js';
+import { setTokenInStorage, setEmailInStorage } from '../../../services/storageService.js';
 import { useNavigate, Link } from 'react-router';
 import ModalWindow from '../common/ModalWindow.jsx';
 

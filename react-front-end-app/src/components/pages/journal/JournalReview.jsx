@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import setText, { parseJournalLines } from '../journal/setTextForEntries.js';
+import setText, { parseJournalLines } from '../../../shared/setTextForEntries.js';
 import { useNavigate } from 'react-router';
-import { deleteJournalEntry, getAllJournalEntries } from '../../services/journalService.js';
-import './journal-custom.css';
+import { deleteJournalEntry, getAllJournalEntries } from '../../../services/journalService.js';
+import '../../../styles/journal-custom.css';
 
 export default function JournalReview({ isSubscribed, currentUser, date, firstName, journalUpdate, setJournalUpdate, setEntryData, setShowModalWindow }) {
     const navigate = useNavigate();

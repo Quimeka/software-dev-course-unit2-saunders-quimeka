@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import './settings.css';
+import '../../styles/settings.css';
 import { updateAppearance } from '../../services/userService.js';
 
 function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont }) {

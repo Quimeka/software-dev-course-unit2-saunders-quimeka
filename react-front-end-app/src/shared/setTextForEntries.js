@@ -1,4 +1,4 @@
-import { MOOD_OPTIONS, DEPTH_OPTIONS } from "../common/userGlobals";
+import { MOOD_OPTIONS, DEPTH_OPTIONS } from "../shared/userGlobals.js";
 
 export default function setText(type, entry) {
 

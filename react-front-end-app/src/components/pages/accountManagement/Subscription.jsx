@@ -1,8 +1,8 @@
 import { useState, useEffect} from 'react';
 import { useNavigate } from 'react-router';
-import '../settings.css';
+import '../../../styles/settings.css';
 import { getSubscription, updateSubscription, cancelSubscription } from '../../../services/subscriptionService.js';
-import validateExpirationDate from './SubscriptionManagement/validateExpirationDate.js';
+import validateExpirationDate from '../../../shared/validateExpirationDate.js';
 
 function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, setMessage, setShowModalWindow }) {
     const navigate = useNavigate();

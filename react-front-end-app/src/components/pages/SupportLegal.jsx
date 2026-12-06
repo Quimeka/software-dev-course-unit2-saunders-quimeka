@@ -1,4 +1,4 @@
-import './settings.css';
+import '../../styles/settings.css';
 
 function SupportLegal() {
     //provide disclosures and disclaimers regarding app usage. 

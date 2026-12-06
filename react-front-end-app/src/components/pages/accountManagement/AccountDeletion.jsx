@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router';
-import '../settings.css';
+import '../../../styles/settings.css';
 import { AuthContext } from '../../../context/AuthContext.jsx';
 import { deleteUser } from '../../../services/userService.js';
 import { removeTokenFromStorage } from '../../../services/storageService.js';

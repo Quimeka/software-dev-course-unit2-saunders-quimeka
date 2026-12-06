@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { updatePassword } from '../../services/userService.js';
-import ModalWindow from '../common/ModalWindow.jsx';
-import './settings.css';
+import ModalWindow from './common/ModalWindow.jsx';
+import '../../styles/settings.css';
 
 function SecurityPrivacy({ currentUser, message, setMessage, showModalWindow, setShowModalWindow }) {
     const navigate = useNavigate();
