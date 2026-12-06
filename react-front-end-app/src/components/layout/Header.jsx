@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import onyxreflections from './../../assets/onyxreflections.png'
+import onyxreflections from '../../assets/images/OnyxReflections.png'
 
 
 function Header({ currentUser, handleLogout }) {
