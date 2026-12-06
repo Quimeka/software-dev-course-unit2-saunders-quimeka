@@ -1,0 +1,535 @@
+@import url('https://googleapis.com');
+
+
+:root {
+    --font-selected: 'Montserrat', sans-serif;
+}
+
+body {
+    font-family: var(--font-selected);
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+    -webkit-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+:root,
+[data-theme="default"] {
+
+    --bg-body: #f9fbfa;
+    --bg-body-trans: #c6e7e43b;
+    --bg-modal: #ffffff;
+    --bg-accent: #c6e7e4;
+    --bg-intropage: #ffffff;
+    --bg-button: #565656;
+    --bg-radioButton: #c6e7e4;
+    --bg-barAccent: #c6e7e4;
+
+    --text-primary: #1a202c;
+    --text-phrase: #9d9fa3;
+    --text-button: #ffffff;
+    --text-other: #4a5568;
+    --text-link : #1a202c;
+}
+
+[data-theme="light"] {
+
+    --bg-body: #f9fbfa;
+    --bg-body-trans: #ffffff;
+    --bg-modal: #ffffff;
+    --bg-accent: #e1e1e1;
+    --bg-intropage: #ffffff;
+    --bg-button: #f9fbfa;
+    --bg-radioButton: #1a202c;
+    --bg-barAccent: #1a202c;
+
+
+    --text-primary: #1a202c;
+    --text-phrase: #ffffff;
+    --text-button: #000000;
+    --text-other: #000000;
+    --text-link: #1a202c;
+
+}
+
+[data-theme="dark"] {
+
+    --bg-body: #393a39;
+    --bg-body-trans: #000000;
+    --bg-modal: #000000;
+    --bg-accent: #000000;
+    --bg-intropage: #000000;
+    --bg-button: #252827;
+    --bg-radioButton: #000000;
+    --bg-barAccent: #000000;
+
+
+    --text-primary: #ffffff;
+    --text-phrase: #ffffff;
+    --text-button: #ffffff;
+    --text-other: #ffffff;
+    --text-link : #ffffff;
+
+}
+
+.grid-container {
+    display: grid;
+    grid-template-areas:
+        'Header'
+        'HeaderBar'
+        'Main'
+        'Footer'
+        'FooterBar';
+    gap: 10px;
+    min-height: 100vh;
+    width: 100%;
+}
+
+@media only screen and (max-width: 600px) {
+    .titlelogo {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .HeaderBar {
+        justify-content: center;
+        gap: 20px;
+        margin-top: 15px;
+    }
+
+    main {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0px;
+    padding: 0;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    cursor: default;
+}
+
+#appTitle {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(40px, 6vw, 80px);
+    margin: 0 0 8px 0;
+    color: var(--text-primary);
+}
+
+.ContactUs h1 {
+    font-family: var(--font-selected);
+    font-size: clamp(24px, 3.5vw, 36px);
+    margin: 0 0 8px 0;
+    color: var(--text-other);
+}
+
+#link {
+    color: var(--text-primary);
+}
+
+#link:hover {
+    color: var(--text-primary);
+}
+
+#appPhrase {
+    font-family: var(--font-selected);
+    font-size: clamp(18px, 2.5vw, 36px);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-phrase);
+    margin: 0;
+}
+
+.titlelogo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.logo {
+    height: clamp(100px, 15vw, 200px);
+    width: auto;
+    display: flex;
+    align-content: flex-end;
+}
+
+.Header {
+    grid-area: Header;
+    background-color: var(--bg-accent);
+    border-bottom: 1px dashed var(--bg-barAccent);
+    padding: clamp(20px, 4vw, 40px) clamp(20px, 5vw, 60px);
+    box-sizing: border-box;
+}
+
+.HeaderBar {
+    grid-area: HeaderBar;
+    font-family: var(--font-selected);
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-other);
+    margin: 8px 0 0px 0px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: clamp(15px, 3vw, 50px);
+}
+
+.HeaderBar a {
+    text-decoration: none;
+    color: var(--text-other);
+}
+
+.Footer {
+    grid-area: Footer;
+    background-color: var(--bg-accent);
+    border-top: 1px dashed var(--bg-barAccent);
+    padding: clamp(15px, 2vw, 20px) clamp(20px, 5vw, 60px);
+    box-sizing: border-box;
+}
+
+.FooterBar {
+    grid-area: FooterBar;
+    font-family: var(--font-selected);
+    font-size: clamp(12px, 1vw, 14px);
+    margin: 4px 0;
+    background-color: var(--bg-accent);
+    color: var(--text-other);
+}
+
+.main {
+    grid-area: Main;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: clamp(20px, 4vw, 40px);
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+}
+
+#OneLiner {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(20px, 1.3vw, 24px) !important;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+#introText {
+    font-family: var(--font-selected);
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.LoginUser,
+.CreateUser {
+    border-radius: 5px;
+    background-color: var(--bg-intropage);
+    border: 2px solid var(--bg-accent);
+    padding: clamp(15px, 2vw, 20px);
+    border-style: outset;
+    height: 100%;
+}
+
+.UserMood,
+.UserDepth,
+.JournalEntry,
+.ContactUs {
+    background-color: var(--bg-body-trans);
+    padding: 4px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+}
+
+#moodLine,
+#depthLine {
+    font-weight: bold;
+}
+
+label {
+    display: block;
+}
+
+.form {
+    align-self: center;
+    background-color: var(--bg-body);
+    border: 2px solid var(--bg-accent);
+    border-radius: 12px;
+    padding: clamp(16px, 2vw, 24px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.formInput {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 3px solid var(--bg-accent);
+    border-radius: 4px;
+    box-sizing: border-box;
+    outline-color: var(--text-other);
+}
+
+.promptLabel {
+    font-family: var(--font-selected);
+    padding: 10px;
+    margin: 8px 0;
+}
+
+.textBox {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    padding: 10px;
+    margin-top: 4px;
+    font-family: var(--font-selected);
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+    border: 1px solid var(--bg-accent);
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.submitButton,
+.backButton,
+.journalButton,
+.closeButton,
+.deleteButton,
+.editButton,
+.generalButton {
+    width: auto;
+    font-family: var(--font-selected);
+    align-content: center;
+    background-color: var(--bg-button);
+    color: var(--text-button);
+    padding: 8px;
+    margin: 8px 0;
+    border-style: outset;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: clamp(12px, 1vw, 14px);
+
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.submitButton:hover,
+.backButton:hover,
+.journalButton:hover,
+.closeButton:hover,
+.deleteButton:hover,
+.editButton:hover {
+    width: auto;
+    font-family: var(--font-selected);
+    align-content: center;
+    background-color: var(--bg-accent);
+    color: var(--text-other);
+    padding: 8px;
+    margin: 8px 0;
+    border-style: outset;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.radioButton {
+    font-family: var(--font-selected);
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0px 8px 8px;
+    margin-bottom: 12px;
+    white-space: nowrap;
+    accent-color: var(--bg-radioButton);
+}
+
+.ButtonDescription {
+    font-style: italic;
+    display: block;
+    margin-top: 0px;
+    margin-left: 36px;
+    margin-bottom: 20px;
+}
+
+.modal-overlay {
+    z-index: 3;
+    padding-top: 20px;
+    padding-bottom: 100px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(99, 103, 102, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-box {
+    font-family: var(--font-selected);
+    font-size: clamp(15px, 1.3vw, 18px);
+    margin: clamp(15px, 5vw, 50px);
+    position: relative;
+    width: auto;
+    max-width: 600px;
+    border-radius: 5px;
+    background-color: var(--bg-modal);
+    border: 10px solid var(--bg-accent);
+    padding: 20px;
+    border-style: outset;
+    overflow-wrap: break-word;
+    overflow-y: auto;
+    max-height: 80vh;
+}
+
+.modal-box h4 {
+    font-weight: 300;
+    font-size: clamp(15px, 1.3vw, 18px);
+}
+
+#modal-message {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(22px, 2.2vw, 28px);
+    margin: 0px 0px 8px 0px;
+    color: var(--text-primary);
+}
+
+.modalEntryDataTextResponses {
+    text-align: left;
+    margin-top: 12px;
+    line-height: 1.6;
+    font-size: clamp(14px, 1.1vw, 16px);
+}
+
+.link {
+    color: var(--text-link);
+    text-decoration: none;
+}
+
+.link:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+
+#AboutUs,
+#SupportLegal {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    width: 100%;
+    gap: 0px !important;
+}
+
+.AboutUsLinks,
+.SupportLegalLinks {
+    display: flex;
+    justify-content: flex-start;
+    gap: clamp(10px, 2vw, 25px);
+    margin: 0 0 15px 0;
+    flex-wrap: wrap;
+    border-bottom: 1px dashed var(--text-phrase);
+    padding-bottom: 15px;
+    width: 100%;
+}
+
+.AboutUsLinks .link,
+.SupportLegalLinks .link {
+    font-family: var(--font-selected);
+    text-decoration: none;
+    font-size: clamp(13px, 1.1vw, 15px);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 6px 14px;
+    background-color: var(--bg-body-trans);
+    border: 1px solid var(--bg-accent);
+    border-radius: 20px;
+    transition: all 0.2s ease-in-out;
+}
+
+.AboutUsLinks .link:hover,
+.SupportLegalLinks .link:hover {
+    background-color: var(--bg-accent);
+    color: var(--text-primary);
+}
+
+.onyxQuote {
+    background-color: var(--bg-body-trans);
+    border-left: 4px solid var(--bg-barAccent);
+    padding: 12px clamp(15px, 2vw, 24px);
+    margin: 15px 0;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    border-top: 1px solid var(--bg-accent);
+    border-right: 1px solid var(--bg-accent);
+    border-bottom: 1px solid var(--bg-accent);
+    width: 100%;
+}
+
+
+#AboutUs section .link,
+#SupportLegal section .link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+#AboutUs hr,
+#SupportLegal hr {
+    border: 0;
+    height: 1px;
+    border-top: 1px dashed var(--bg-accent);
+    margin: 15px 0;
+    width: 100%;
+}
+
+.NavigationPanel {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--bg-accent);
+    width: 100%;
+}
