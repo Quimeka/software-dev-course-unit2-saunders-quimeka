@@ -1,21 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect} from 'react';
 import { useNavigate } from 'react-router';
 import '../settings.css';
-import registerSubscription from './SubscriptionManagement/registerSubscription.js';
-import cancelSubscription from './SubscriptionManagement/cancelSubscription.js';
-import getSubscriptionInfo from './SubscriptionManagement/getSubscriptionInfo.js';
-import getUserInfo from '../../authentication/getUserInfo.js';
+import { getSubscription, updateSubscription, cancelSubscription } from '../../../services/subscriptionService.js';
 import validateExpirationDate from './SubscriptionManagement/validateExpirationDate.js';
 
 function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, setMessage, setShowModalWindow }) {
     const navigate = useNavigate();
-    const userSubscriptionInformation = getSubscriptionInfo(currentUser);
-    const userInformation = getUserInfo(currentUser);
     //Populate form based on user data
-    const [subscribedButton, setSubscribedButton] = useState((false));
-    const [subscriptionFee, setSubscriptionFee] = useState((userSubscriptionInformation?.fee || "0.00"));
-    const [subscriptionState, setSubscriptionState] = useState((userSubscriptionInformation?.status || "free"));
-    const [subscriptionStartDate, setSubscriptionStartDate] = useState((userSubscriptionInformation?.startdate || "Not enrolled"))
+    const [subscribedButton, setSubscribedButton] = useState(false);
+    const [subscriptionFee, setSubscriptionFee] = useState("0.00");
+    const [subscriptionStartDate, setSubscriptionStartDate] = useState("");
 
     useEffect(() => {
         if (!currentUser) {
@@ -23,9 +17,21 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
             return;
         }
 
-        const subscription = getUserInfo(currentUser).userSubscribed;
-        setIsSubscribed(subscription);
+        const loadSubscription = async () => {
+            try {
+                const subscriptionResponse = await getSubscription();
+                if (subscriptionResponse?.status === 200) {
+                    const subscriptionData = subscriptionResponse.data;
+                    setIsSubscribed(subscriptionData.subscribed);
+                    setSubscriptionFee(Number(subscriptionData.subscriptionPrice).toFixed(2));
+                    setSubscriptionStartDate(subscriptionData.subscriptionStartDate);
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        };
 
+        loadSubscription();
     }, [currentUser, navigate, setIsSubscribed]);
 
     let [subscriptionFormData, setSubscriptionFormData] = useState({
@@ -34,12 +40,11 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
 
     //prepare for CC information (will replace later with CC validator and valid payment form)
     let [cardFormData, setCardFormData] = useState({
-        cardholder: userInformation ? userInformation.userFirst + ' ' + userInformation.userLast : "",
+        cardholder: "",
         number: "",
         exp: "",
         cvv: "",
         zip: "",
-
     });
 
     const handleChange = (e) => {
@@ -63,7 +68,7 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
         setSubscribedButton((prev) => !prev);
     }
 
-    const handleNewSubscriptionSubmit = (e) => {
+    const handleNewSubscriptionSubmit = async (e) => {
         e.preventDefault();
         setMessage("");
 
@@ -110,56 +115,59 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
         }
 
         if (!isSubscribed) {
-            const subscriptionStatus = registerSubscription(currentUser);
-            setSubscriptionStartDate(subscriptionStatus.startdate);
-            setSubscriptionFee(subscriptionStatus.fee);
-            setSubscriptionState(subscriptionStatus.status);
-            setIsSubscribed(true);
-            setMessage(`Submitted for processing. Thank you!`);
-            setShowModalWindow(true);
+            try {
+                const response = await updateSubscription();
+                if (response?.status === 200) {
+                    const subscriptionStatus = response.data;
+                    setSubscriptionStartDate(subscriptionStatus.subscriptionStartDate);
+                    setSubscriptionFee(Number(subscriptionStatus.subscriptionPrice).toFixed(2));
+                    setIsSubscribed(subscriptionStatus.subscribed);
+                    setMessage(`Submitted for processing. Thank you!`);
+                    setShowModalWindow(true);
 
-            setCardFormData((prevData) => ({
-                cardholder: "",
-                number: "",
-                exp: "",
-                cvv: "",
-                zip: "",
-
-            }))
-
+                    setCardFormData({
+                        cardholder: "",
+                        number: "",
+                        exp: "",
+                        cvv: "",
+                        zip: "",
+                    });
+                }
+            } catch (error) {
+                console.error(error);
+                setMessage(`Sorry, we're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
+                setShowModalWindow(true);
+            }
         }
     };
 
-    const handleSubscriptionCancelSubmit = (e) => {
+    const handleSubscriptionCancelSubmit = async (e) => {
         e.preventDefault();
         if (subscriptionFormData.cancel.trim() !== "CANCEL") {
-            setMessage(`Please enter the word "CANCEL" to continue with cancel subscription.`)
+            setMessage(`Please enter the word "CANCEL" to continue with cancel subscription.`);
             setShowModalWindow(true);
             return;
         }
 
-        //run cancellation, update user to free account + $0.00 fees.
-        const cancelStatus = cancelSubscription(currentUser);
+        try {
+            //run cancellation, update user to free account + $0.00 fees.
+            const response = await cancelSubscription();
 
-        //confirm cancelation status and update props for application use.
-        if (cancelStatus.status === "free") {
-            setSubscriptionFee(cancelStatus.fee);
-            setSubscriptionState(cancelStatus.status);
-            setSubscriptionFormData({ cancel: "" });
-            setIsSubscribed(false);
-
-            if (!isSubscribed) {
+            //confirm cancelation status and update props for application use.
+            if (response?.status === 200) {
+                const cancelStatus = response.data;
+                setSubscriptionFee(Number(cancelStatus.subscriptionPrice).toFixed(2));
+                setSubscriptionFormData({ cancel: "" });
+                setIsSubscribed(cancelStatus.subscribed);
                 setMessage(`We're sad to see you change your subscription, but hope you enjoy the free version, ${firstName}!`);
                 setShowModalWindow(true);
             }
-
-            return;
+        } catch (error) {
+            console.error(error);
+            setMessage(`We're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
+            setShowModalWindow(true);
         }
-
-        setMessage(`We're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
-        setShowModalWindow(true);
-
-    }
+    };
 
     //allow user to subscribe to premium user status; more to come. Can't unsubscribe atm, but will work on it in unit2.
     return (
@@ -201,9 +209,9 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
                         <input
                             className="formInput"
                             name="cardholder"
-                            type="text"
                             value={cardFormData.cardholder}
-                            placeholder={cardFormData.cardholder}
+                            type="text"
+                            placeholder="Cardholder Name"
                             onChange={handleChange}
                             required />
                     </label>
@@ -260,28 +268,30 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
             )}
 
             {subscribedButton && isSubscribed && (
-                <div>
-                    <p><strong>Thank you for being a subscribed member!</strong> </p>
-                    <p> Would you like to cancel your subscription? </p>
+                <form className="billing-form" onSubmit={handleSubscriptionCancelSubmit}>
+                    <h3>Manage Subscription</h3>
+
+                    <p><strong>Thank you for being a subscribed member!</strong></p>
+
+                    <p>Would you like to cancel your subscription?</p>
+
                     <p>If so, please complete the below form:</p>
-                    <div>
-                        <form onSubmit={handleSubscriptionCancelSubmit}>
-                            <label className="formLabel">
-                                Please type the word "CANCEL" to proceed:
-                                <input
-                                    className="formInput"
-                                    type="text"
-                                    name="cancel"
-                                    value={subscriptionFormData.cancel}
-                                    onChange={handleSubChange}
-                                />
-                            </label>
+
+                    <label className="formLabel">
+                        Please type the word "CANCEL" to proceed:
+                        <input
+                            className="formInput"
+                            type="text"
+                            name="cancel"
+                            value={subscriptionFormData.cancel}
+                            onChange={handleSubChange}
+                            required
+                        />
+                    </label>
                             <button className="submitButton" type="submit">Submit</button>
-                        </form>
-                    </div>
-                </div>
+                </form>
             )}
-        </div >
+        </div>
     );
 
 
