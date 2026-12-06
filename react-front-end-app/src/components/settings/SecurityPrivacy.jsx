@@ -1,14 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import getUserInfo from '../authentication/getUserInfo.js';
-import updateUserPassword from '../authentication/updateUserPassword.js';
+import { updatePassword } from '../../services/userService.js';
 import ModalWindow from '../common/ModalWindow.jsx';
 import './settings.css';
 
-function SecurityPrivacy({ currentUser, setCurrentUser, message, setMessage, showModalWindow, setShowModalWindow }) {
+function SecurityPrivacy({ currentUser, message, setMessage, showModalWindow, setShowModalWindow }) {
     const navigate = useNavigate();
-
-    const userInformation = getUserInfo(currentUser);
 
     let [formData, setFormData] = useState({
         userPassword: "",
@@ -32,25 +29,17 @@ function SecurityPrivacy({ currentUser, setCurrentUser, message, setMessage, sho
         }));
     };
     //confirm user by requiring current password, ensure user knows what the new password is by requiring two entries. 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setMessage("");
 
         const currentInputPw = formData.userPassword || "";
         const newPw1 = formData.userNewPassword || "";
         const newPw2 = formData.userNewPassword2 || "";
-        const currentPw = userInformation?.userPassword || "";
 
         if (!currentInputPw.trim() || !newPw1.trim() || !newPw2.trim()) {
             setMessage("Please fill in all fields to update your password.");
             setShowModalWindow(true);
-            return;
-        }
-
-        if (currentInputPw.trim() !== currentPw.trim()) {
-            setMessage("Current password was incorrect. Please try again.");
-            setShowModalWindow(true);
-            setFormData({ userPassword: "", userNewPassword: newPw1, userNewPassword2: newPw2 });
             return;
         }
 
@@ -61,13 +50,31 @@ function SecurityPrivacy({ currentUser, setCurrentUser, message, setMessage, sho
             return;
         }
 
-        const userWithUpdatedPassword = updateUserPassword(userInformation.userId, newPw2);
-        setCurrentUser(userWithUpdatedPassword);
+        const isPasswordValid = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(newPw2.trim());
+        if (!isPasswordValid) {
+            setMessage("Password must be at least 8 characters long and include an uppercase letter, a lowercase letter, and a number.");
+            setShowModalWindow(true);
+            setFormData({ userPassword: currentInputPw, userNewPassword: "", userNewPassword2: "" });
+            return;
+        }
 
-        setFormData({ userPassword: "", userNewPassword: "", userNewPassword2: "" });
-        setMessage("Password successfully updated!");
-        setShowModalWindow(true);
-    }
+        try {
+            const response = await updatePassword(currentUser, {
+                currentPassword: currentInputPw.trim(),
+                newPassword: newPw2.trim(),
+            });
+
+            if (response?.status === 204) {
+                setFormData({ userPassword: "", userNewPassword: "", userNewPassword2: "" });
+                setMessage("Password successfully updated!");
+                setShowModalWindow(true);
+            }
+        } catch (error) {
+            setMessage("Sorry, the current password was incorrect. Please try again.");
+            setShowModalWindow(true);
+            setFormData({ userPassword: "", userNewPassword: newPw1, userNewPassword2: newPw2 });
+        }
+    };
 
     //display password reset form; will work to implement two-factor authentication in unit 2.
     return (

@@ -1,11 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router';
 import '../settings.css';
-import deleteUser from '../../authentication/deleteUser.js';
-import { loggedJournalEntries } from '../../common/userGlobals.js';
+import { AuthContext } from '../../../context/AuthContext.jsx';
+import { deleteUser } from '../../../services/userService.js';
+import { removeTokenFromStorage } from '../../../services/storageService.js';
 
 function AccountDeletion({ currentUser, setCurrentUser, firstName, setMessage, setShowModalWindow, setJournalUpdate }) {
     const navigate = useNavigate();
+    const { setAuth } = useContext(AuthContext);
 
     const [isSetForDeletion, setIsSetForDeletion] = useState(false);
 
@@ -33,7 +35,7 @@ function AccountDeletion({ currentUser, setCurrentUser, firstName, setMessage, s
     }
 
     //work deletion process with user, confirm deletion, and update global props (journal and user logs)
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setMessage("");
 
@@ -43,17 +45,21 @@ function AccountDeletion({ currentUser, setCurrentUser, firstName, setMessage, s
             return;
         }
 
-        setFormData({ deleteAccount: "" });
+        try {
+            const response = await deleteUser(currentUser);
 
-        const isDeleted = deleteUser(currentUser);
-
-        if (isDeleted) {
-            setMessage(`We're sad to see you go, but wish you well, ${firstName}!`);
-            setShowModalWindow(true);
-            setJournalUpdate([...loggedJournalEntries]);
-            setCurrentUser(null);
-        } else {
-            setMessage(`We're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
+            if (response?.status === 204) {
+                setFormData({ deleteAccount: "" });
+                removeTokenFromStorage();
+                setAuth({ token: null, email: null, isAuthenticated: false });
+                setMessage(`We're sad to see you go, but wish you well, ${firstName}.`);
+                setShowModalWindow(true);
+                setJournalUpdate([]);
+                setCurrentUser(null);
+            } 
+        } catch (error) {
+            console.error(error);
+            setMessage(`Sorry, we're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
             setShowModalWindow(true);
         }
 
