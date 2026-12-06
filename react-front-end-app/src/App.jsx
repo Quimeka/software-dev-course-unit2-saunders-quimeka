@@ -1,5 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { Routes, Route, Navigate } from "react-router";
+
+import { AuthContext } from "./context/AuthContext.jsx";
+import { requestLogout } from "./services/authService.js";
+import { removeTokenFromStorage } from "./services/storageService.js";
+import { getUserByEmail } from "./services/userService.js";
+import { getSubscription } from "./services/subscriptionService.js";
 
 import Home from "@components/pages/Home.jsx";
 import LoginUser from "@components/pages/authentication/LoginUser.jsx";
@@ -21,6 +27,7 @@ import SecurityPrivacy from "@components/pages/SecurityPrivacy.jsx";
 import AboutUs from "@components/pages/AboutUs.jsx";
 
 function App() {
+  const { auth, setAuth } = useContext(AuthContext);
 
   const [currentUser, setCurrentUser] = useState(null);
   const [firstName, setFirstName] = useState("");
@@ -45,11 +52,22 @@ function App() {
     document.documentElement.style.setProperty("--font-selected", font);
   }, [font]);
 
-  const handleLogout = () => {
-    setCurrentUser(null);
-    setTheme("default");
-    setFont("default");
-  }
+  const handleLogout = async () => {
+    try {
+      await requestLogout();
+    } catch (error) {
+      console.error(error);
+    } finally {
+      removeTokenFromStorage();
+      setAuth({ token: null, email: null, isAuthenticated: false });
+      setCurrentUser(null);
+      setFirstName("");
+      setIsSubscribed(false);
+      setJournalUpdate([]);
+      setTheme("default");
+      setFont("Georgia");
+    }
+  };
 
   return (
     <div data-theme={theme}>
@@ -70,7 +88,7 @@ function App() {
 
         <Route path="/create-account" element={
           <Home>
-            <CreateUser setIsSubscribed={setIsSubscribed} currentUser={currentUser} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} />
+            <CreateUser setIsSubscribed={setIsSubscribed} currentUser={currentUser} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} setTheme={setTheme} setFont={setFont} />
           </Home>
         } />
 
@@ -95,7 +113,7 @@ function App() {
         } />
 
         <Route path="/calendar" element={
-          <CalendarPage isSubscribed={isSubscribed} setIsSubscribed={setIsSubscribed} currentUser={currentUser} date={date} setDate={setDate} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} journalUpdate={journalUpdate} setJournalUpdate={setJournalUpdate} entryData={entryData} setEntryData={setEntryData} />
+          <CalendarPage isSubscribed={isSubscribed} setIsSubscribed={setIsSubscribed} currentUser={currentUser} date={date} setDate={setDate} firstName={firstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} journalUpdate={journalUpdate} setJournalUpdate={setJournalUpdate} entryData={entryData} setEntryData={setEntryData} />
         } />
 
         <Route path="/journal-review" element={

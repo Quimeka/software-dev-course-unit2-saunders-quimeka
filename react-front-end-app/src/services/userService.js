@@ -20,6 +20,7 @@ export const deleteUser = (id) => {
     return apiClient.delete(`/users/delete/${id}`);
 };
 
-export const updateUserAppearance = (id, appearanceData) => {
-  return apiClient.put(`/users/appearance/${id}`, appearanceData); // match your existing axios helper/baseURL
+export const updateAppearance = (id, appearanceData) => {
+    return apiClient.put(`/users/appearance/${id}`, appearanceData);
 };
+
