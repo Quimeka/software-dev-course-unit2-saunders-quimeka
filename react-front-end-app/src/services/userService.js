@@ -19,3 +19,8 @@ export const updatePassword = (id, passwordData) => {
 export const deleteUser = (id) => {
     return apiClient.delete(`/users/delete/${id}`);
 };
+
+export const updateAppearance = (id, appearanceData) => {
+    return apiClient.put(`/users/appearance/${id}`, appearanceData);
+};
+

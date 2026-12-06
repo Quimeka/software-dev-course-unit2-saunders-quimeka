@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import './settings.css';
-import getUserInfo from '../authentication/getUserInfo.js';
+import { updateAppearance } from '../../services/userService.js';
 
-function AppearanceDisplay({ setIsSubscribed, currentUser, theme, setTheme, font, setFont }) {
+function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont }) {
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -11,19 +11,28 @@ function AppearanceDisplay({ setIsSubscribed, currentUser, theme, setTheme, font
             navigate('/');
             return;
         }
-
-        const subscription = getUserInfo(currentUser).userSubscribed;
-        setIsSubscribed(subscription);
-
-    }, [currentUser, navigate, setIsSubscribed]);
+    }, [currentUser, navigate]);
 
     //update theme for application
-    const handleThemeChange = (e) => {
-        setTheme(e.target.value);
+    const handleThemeChange = async (e) => {
+        const newTheme = e.target.value;
+        setTheme(newTheme);
+        try {
+            await updateAppearance(currentUser, { theme: newTheme, font });
+        } catch (error) {
+            console.error(error);
+        }
     };
+
     //update font for application - application title
-    const handleFontChange = (e) => {
-        setFont(e.target.value);
+    const handleFontChange = async (e) => {
+        const newFont = e.target.value;
+        setFont(newFont);
+        try {
+            await updateAppearance(currentUser, { theme, font: newFont });
+        } catch (error) {
+            console.error(error);
+        }
     };
     //dropdowns for user preferences (theme, font, size coming soon...)
     return (
