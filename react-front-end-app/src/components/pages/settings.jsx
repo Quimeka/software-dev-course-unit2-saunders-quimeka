@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate, Link, Outlet } from 'react-router';
-import './settings.css';
+import '../../styles/settings.css';
 
 function Settings({ currentUser }) {
     const navigate = useNavigate();

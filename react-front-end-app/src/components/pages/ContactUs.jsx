@@ -3,8 +3,8 @@ import { AuthContext } from '../../context/AuthContext.jsx';
 import { getUserByEmail } from '../../services/userService.js';
 import { addNewContactMessage } from '../../services/contactMessageService.js';
 import { useNavigate } from 'react-router';
-import ModalWindow from '../common/ModalWindow.jsx';
-import { getDate } from '../common/getTodaysDate.js';
+import ModalWindow from './common/ModalWindow.jsx';
+import { getDate } from  '../../shared/getTodaysDate.js';
 
 function ContactUs({ currentUser, message, setMessage, showModalWindow, setShowModalWindow }) {
     const navigate = useNavigate();

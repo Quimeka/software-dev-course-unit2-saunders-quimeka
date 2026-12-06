@@ -1,10 +1,10 @@
 import { useState, useContext } from 'react';
-import { AuthContext } from '../../context/AuthContext.jsx';
-import { requestRegistration, requestLogin } from '../../services/authService.js';
-import { setTokenInStorage, setEmailInStorage } from '../../services/storageService.js';
+import { AuthContext } from '../../../context/AuthContext.jsx';
+import { requestRegistration, requestLogin } from '../../../services/authService.js';
+import { setTokenInStorage, setEmailInStorage } from '../../../services/storageService.js';
 import { useNavigate, Link } from 'react-router';
 import ModalWindow from '../common/ModalWindow.jsx';
-import { CREATE_USER_FIELDS } from '../common/userGlobals.js';
+import { CREATE_USER_FIELDS } from '../../../shared/userGlobals.js';
 
 export default function CreateUser({setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow }) {
   const navigate = useNavigate();

@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { MOOD_PROMPTS } from '../common/userGlobals.js';
+import { MOOD_PROMPTS } from '../../../shared/userGlobals.js';
 import { useNavigate } from 'react-router';
 import SubmitGoBack from '../common/SubmitGoBack.jsx';
 import ModalWindow from '../common/ModalWindow.jsx';
-import { updateJournalEntry, getAllJournalEntries } from '../../services/journalService.js';
-import setText, { parseJournalLines} from './setTextForEntries.js';
+import { updateJournalEntry, getAllJournalEntries } from '../../../services/journalService.js';
+import setText, { parseJournalLines} from '../../../shared/setTextForEntries.js';
 
 function UpdateJournalEntryPage({ currentUser, setUserJournalEntry, firstName, message, setMessage, showModalWindow, entryData, setShowModalWindow, setJournalUpdate }) {
     const navigate = useNavigate();

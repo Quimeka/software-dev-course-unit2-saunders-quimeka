@@ -1,13 +1,13 @@
 import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router';
-import ModalWindow from '../../common/ModalWindow.jsx';
+import ModalWindow from '../common/ModalWindow.jsx';
 import { AuthContext } from '../../../context/AuthContext.jsx';
 import { getUserById, updateUser } from '../../../services/userService.js';
 import { setTokenInStorage, setEmailInStorage } from '../../../services/storageService.js';
 import Subscription from './Subscription.jsx';
 import AccountDeletion from './AccountDeletion.jsx';
-import { CREATE_USER_FIELDS } from '../../common/userGlobals.js';
-import '../settings.css';
+import { CREATE_USER_FIELDS } from '../../../shared/userGlobals.js';
+import '../../../styles/settings.css';
 
 function AccountInformation({ isSubscribed, setIsSubscribed, currentUser, setCurrentUser, firstName, setFirstName, message, setMessage, showModalWindow, setShowModalWindow, setJournalUpdate }) {
     const navigate = useNavigate();

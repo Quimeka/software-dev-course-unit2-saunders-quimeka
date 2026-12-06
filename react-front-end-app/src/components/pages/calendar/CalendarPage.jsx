@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import Calendar from 'react-calendar';
-import './mood-custom-calendar.css';
+import '../../../styles/mood-custom-calendar.css';
 import { useNavigate } from 'react-router';
 import JournalReview from '../journal/JournalReview.jsx';
-import { MOOD_OPTIONS } from '../common/userGlobals.js';
-import { getAllJournalEntries } from '../../services/journalService.js';
+import { MOOD_OPTIONS } from '../../../shared/userGlobals.js';
+import { getAllJournalEntries } from '../../../services/journalService.js';
 
 export default function CalendarPage({ isSubscribed, setIsSubscribed, currentUser, date, setDate, firstName, message, setMessage, showModalWindow, setShowModalWindow, journalUpdate, setJournalUpdate, entryData, setEntryData }) {
     const navigate = useNavigate();

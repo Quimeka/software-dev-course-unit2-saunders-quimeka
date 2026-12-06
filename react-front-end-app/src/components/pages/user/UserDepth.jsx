@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import SubmitGoBack from '../common/SubmitGoBack.jsx';
 import ModalWindow from '../common/ModalWindow.jsx';
-import { DEPTH_OPTIONS } from '../common/userGlobals.js';
-import { addNewJournalEntry } from '../../services/journalService.js';
+import { DEPTH_OPTIONS } from '../../../shared/userGlobals.js';
+import { addNewJournalEntry } from '../../../services/journalService.js';
 
 function UserDepth({currentUser, moodData, depthData, setDepthData, firstName, message, setMessage, showModalWindow, setShowModalWindow, setJournalUpdate }) {
   const navigate = useNavigate();
