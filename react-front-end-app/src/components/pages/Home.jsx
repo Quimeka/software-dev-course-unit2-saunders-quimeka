@@ -1,5 +1,18 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router';
 
-function Home(props) {
+function Home({ children, currentUser, firstName }) {
+  const navigate = useNavigate();
+  const [user, setUser] = useState(false);
+
+  useEffect(() => {
+    if (!currentUser) {
+      setUser(false);
+    } else {
+      setUser(true);
+    }
+  }, [currentUser]);
+
   return (
     <div className="main">
       <section>
@@ -12,7 +25,19 @@ function Home(props) {
           log in, and begin your journey inward.
         </p>
       </section>
-      {props.children}
+      {user ? (
+        <div className="user-greeting">
+          <p>Welcome back, {firstName}!</p>
+          <div>
+            <button className="generalButton" onClick={() => navigate('/mood')}>
+              Journal Now
+            </button>
+            <button className="generalButton" onClick={() => navigate('/calendar')}>
+              View My Calendar
+            </button>
+          </div>
+        </div>
+      ) : children}
     </div>
   );
 }
