@@ -75,19 +75,19 @@ function App() {
 
       <Routes>
         <Route path="/" element={
-          <Home>
+          <Home currentUser={currentUser} firstName={firstName}>
             <LoginUser setIsSubscribed={setIsSubscribed} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} setTheme={setTheme} setFont={setFont} />
           </Home>
         } />
 
         <Route path="/login" element={
-          <Home>
+          <Home currentUser={currentUser} firstName={firstName}>
             <LoginUser setIsSubscribed={setIsSubscribed} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} setTheme={setTheme} setFont={setFont} />
           </Home>
         } />
 
         <Route path="/create-account" element={
-          <Home>
+          <Home currentUser={currentUser} firstName={firstName}>
             <CreateUser setIsSubscribed={setIsSubscribed} currentUser={currentUser} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} setTheme={setTheme} setFont={setFont} />
           </Home>
         } />
