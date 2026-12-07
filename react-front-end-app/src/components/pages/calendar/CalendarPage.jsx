@@ -21,7 +21,7 @@ export default function CalendarPage({ isSubscribed, setIsSubscribed, currentUse
                 if (response?.status === 200) {
                     setJournalUpdate(response.data);
                 }
-            } catch (error) {
+            } catch{
                 setJournalUpdate([]);
             }
         };

@@ -102,8 +102,7 @@ ${prompt4Clean || "No answer provided."}`;
 
                 navigate('/calendar');
             }
-        } catch (error) {
-            console.error(error);
+        } catch {
             setMessage("We're sorry, but we couldn't save your journal entry. Please try again.");
             setShowModalWindow(true);
         }

@@ -36,8 +36,9 @@ function AccountInformation({ isSubscribed, setIsSubscribed, currentUser, setCur
                         userEmail: user.email,
                     });
                 }
-            } catch (error) {
-                console.error(error);
+            } catch {
+                setMessage(`Sorry, we're experiencing technical difficulties. Please try again later or contact us directly.`);
+                setShowModalWindow(true);
             }
         };
 
@@ -91,9 +92,8 @@ function AccountInformation({ isSubscribed, setIsSubscribed, currentUser, setCur
                 setMessage(`Update Successful, ${updatedUser.firstName}!`);
                 setShowModalWindow(true);
             }
-        } catch (error) {
-            console.error(error);
-            setMessage(error.response?.data?.message || "Sorry, the email address is already registered to a user. Please try again.");
+        } catch {
+            setMessage("Sorry, we're experiencing technical difficulties. Please try again later.");
             setShowModalWindow(true);
             setFormData({ 
                 userFirst: formData.userFirst, 

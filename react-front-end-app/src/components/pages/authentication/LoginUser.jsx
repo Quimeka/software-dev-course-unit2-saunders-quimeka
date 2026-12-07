@@ -91,8 +91,7 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
                     });
                 }
             }
-        } catch (error) {
-            console.error(error);
+        } catch {
             setMessage("Invalid email or password.");
             setShowModalWindow(true);
         }

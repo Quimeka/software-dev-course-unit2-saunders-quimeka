@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import '../../styles/settings.css';
 import { updateAppearance } from '../../services/userService.js';
+import ModalWindow from './common/ModalWindow.jsx';
 
-function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont }) {
+function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont, setMessage, message, setShowModalWindow, showModalWindow }) {
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -19,19 +20,21 @@ function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont }) {
         setTheme(newTheme);
         try {
             await updateAppearance(currentUser, { theme: newTheme, font });
-        } catch (error) {
-            console.error(error);
+        } catch {
+            setMessage("Error updating theme preference. Please try again.");
+            setShowModalWindow(true);
         }
     };
 
-    //update font for application - application title
+    //update font for application
     const handleFontChange = async (e) => {
         const newFont = e.target.value;
         setFont(newFont);
         try {
             await updateAppearance(currentUser, { theme, font: newFont });
-        } catch (error) {
-            console.error(error);
+        } catch {
+            setMessage("Error updating font preference. Please try again.");
+            setShowModalWindow(true);
         }
     };
     //dropdowns for user preferences (theme, font, size coming soon...)
@@ -39,6 +42,14 @@ function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont }) {
         <div className="main" >
             <div>
                 <h3>Theme Selection</h3>
+
+                {showModalWindow && (
+                    <ModalWindow
+                        message={message}
+                        onClose={() => setShowModalWindow(false)}>
+                    </ModalWindow>
+                )}
+                
                 <form>
                     <select
                         id="themeSelection"
