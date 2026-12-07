@@ -51,8 +51,7 @@ function UserDepth({currentUser, moodData, depthData, setDepthData, firstName, m
           }
           navigate('/calendar');
         }
-      } catch (error) {
-        console.error(error);
+      } catch{
         setMessage("Unable to save your mood log. Please try again.");
         setShowModalWindow(true);
       }

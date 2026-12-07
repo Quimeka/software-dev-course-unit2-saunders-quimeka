@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react';
 import setText, { parseJournalLines } from '../../../shared/setTextForEntries.js';
 import { useNavigate } from 'react-router';
 import { deleteJournalEntry, getAllJournalEntries } from '../../../services/journalService.js';
+import ModalWindow from '../common/ModalWindow.jsx'
 import '../../../styles/journal-custom.css';
 
-export default function JournalReview({ isSubscribed, currentUser, date, firstName, journalUpdate, setJournalUpdate, setEntryData, setShowModalWindow }) {
+export default function JournalReview({ isSubscribed, currentUser, date, firstName, journalUpdate, setJournalUpdate, setEntryData, setShowModalWindow, setMessage, message }) {
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -27,6 +28,7 @@ export default function JournalReview({ isSubscribed, currentUser, date, firstNa
     //make current date entries editable for user 
     const showEditButton = dateForBackend === todaysDate;
     const [deletingEntry, setDeletingEntry] = useState(false);
+    const [showDeleteError, setShowDeleteError] = useState(false);
 
     //delete entries via backend API; refresh journal list
     const handleDelete = async (journalItem) => {
@@ -39,8 +41,9 @@ export default function JournalReview({ isSubscribed, currentUser, date, firstNa
                     setJournalUpdate(updatedJournalEntriesResponse.data);
                 }
             }
-        } catch (error) {
-            console.error(error);
+        } catch {
+            setMessage("We're sorry, but we couldn't delete your journal entry. Please try again.");
+            setShowDeleteError(true);
         } finally {
             setDeletingEntry(false);
         }
@@ -56,6 +59,14 @@ export default function JournalReview({ isSubscribed, currentUser, date, firstNa
     return (
         <div className="mainJournal">
             <h2>Details for {formattedDateDisplay}</h2>
+
+            {showDeleteError && (
+                <ModalWindow
+                    message={message}
+                    onClose={() => setShowDeleteError(false)}>
+                </ModalWindow>
+            )}
+
             <div className="modalJournalSection">
                 {entryList.length === 0 ? (
                     <p>No records or journal entries for this day, {firstName}!</p>

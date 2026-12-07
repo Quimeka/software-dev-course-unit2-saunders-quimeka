@@ -117,9 +117,8 @@ export default function CreateUser({setCurrentUser, setFirstName, message, setMe
           setFormData({ userFirst: "", userLast: "", userEmail: "", userPassword: "" });
         }
       }
-    } catch (error) {
-      console.error(error);
-      setMessage(error.response?.data?.message || "Email address already registered. Please try again.");
+    } catch{
+      setMessage("Sorry, we're experiencing technical difficulties. Please try again later.");
       setShowModalWindow(true);
       setFormData({ userFirst: formData.userFirst, userLast: formData.userLast, userEmail: "", userPassword: "" });
     }

@@ -37,8 +37,9 @@ function ContactUs({ currentUser, message, setMessage, showModalWindow, setShowM
                         }));
                     }
                 }
-            } catch (error) {
-                console.error(error);
+            } catch{
+                setMessage(`Sorry, we're experiencing technical difficulties, ${formData.name}. Please try again later or contact us directly.`);
+                setShowModalWindow(true);
             }
         };
 
@@ -77,7 +78,7 @@ function ContactUs({ currentUser, message, setMessage, showModalWindow, setShowM
                     contactMessage: "",
                 }));
             }
-        } catch (error) {
+        } catch{
             setMessage("We're sorry, but we couldn't submit your message. Please try again.");
             setShowModalWindow(true);
         }

@@ -56,9 +56,8 @@ function AccountDeletion({ currentUser, setCurrentUser, firstName, setMessage, s
                 setShowModalWindow(true);
                 setJournalUpdate([]);
                 setCurrentUser(null);
-            } 
-        } catch (error) {
-            console.error(error);
+            }
+        } catch {
             setMessage(`Sorry, we're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
             setShowModalWindow(true);
         }

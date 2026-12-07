@@ -1,4 +1,4 @@
-import { useState, useEffect} from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import '../../../styles/settings.css';
 import { getSubscription, updateSubscription, cancelSubscription } from '../../../services/subscriptionService.js';
@@ -26,8 +26,9 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
                     setSubscriptionFee(Number(subscriptionData.subscriptionPrice).toFixed(2));
                     setSubscriptionStartDate(subscriptionData.subscriptionStartDate);
                 }
-            } catch (error) {
-                console.error(error);
+            } catch {
+                setMessage(`Sorry, we're experiencing technical difficulties. Please try again later or contact us directly.`);
+                setShowModalWindow(true);
             }
         };
 
@@ -133,9 +134,8 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
                         zip: "",
                     });
                 }
-            } catch (error) {
-                console.error(error);
-                setMessage(`Sorry, we're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
+            } catch {
+                setMessage(`Sorry, we're experiencing technical difficulties. Please try again later or contact us directly.`);
                 setShowModalWindow(true);
             }
         }
@@ -162,8 +162,7 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
                 setMessage(`We're sad to see you change your subscription, but hope you enjoy the free version, ${firstName}!`);
                 setShowModalWindow(true);
             }
-        } catch (error) {
-            console.error(error);
+        } catch {
             setMessage(`We're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
             setShowModalWindow(true);
         }
@@ -288,7 +287,7 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
                             required
                         />
                     </label>
-                            <button className="submitButton" type="submit">Submit</button>
+                    <button className="submitButton" type="submit">Submit</button>
                 </form>
             )}
         </div>

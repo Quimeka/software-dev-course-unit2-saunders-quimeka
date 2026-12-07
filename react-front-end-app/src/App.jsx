@@ -55,8 +55,8 @@ function App() {
   const handleLogout = async () => {
     try {
       await requestLogout();
-    } catch (error) {
-      console.error(error);
+    } catch{
+      //application will still log out user even if server logout fails.
     } finally {
       removeTokenFromStorage();
       setAuth({ token: null, email: null, isAuthenticated: false });
@@ -135,7 +135,7 @@ function App() {
           } />
 
           <Route path="appearance-display" element={
-            <AppearanceDisplay setIsSubscribed={setIsSubscribed} currentUser={currentUser} theme={theme} setTheme={setTheme} font={font} setFont={setFont} />
+            <AppearanceDisplay currentUser={currentUser} theme={theme} setTheme={setTheme} font={font} setFont={setFont} setMessage={setMessage} message = {message} setShowModalWindow={setShowModalWindow} showModalWindow={showModalWindow} />
           } />
 
           <Route path="support" element={
