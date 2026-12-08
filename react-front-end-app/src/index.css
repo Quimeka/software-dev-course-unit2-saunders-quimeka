@@ -1,6 +1,3 @@
-@import url('https://googleapis.com');
-
-
 :root {
     --font-selected: 'Montserrat', sans-serif;
 }
@@ -22,61 +19,156 @@ textarea,
 
 :root,
 [data-theme="default"] {
-
-    --bg-body: #f9fbfa;
-    --bg-body-trans: #c6e7e43b;
+    --bg-body: #f5f9f8;
+    --bg-body-trans: #eaf4f2;
     --bg-modal: #ffffff;
-    --bg-accent: #c6e7e4;
+    --bg-accent: #c8e3df;
     --bg-intropage: #ffffff;
-    --bg-button: #565656;
-    --bg-radioButton: #c6e7e4;
-    --bg-barAccent: #c6e7e4;
+    --bg-button: #2f5d58;
+    --bg-radioButton: #2f5d58;
+    --bg-barAccent: #9cc6c0;
 
-    --text-primary: #1a202c;
-    --text-phrase: #9d9fa3;
+    --text-primary: #1e293b;
+    --text-phrase: #526764;
     --text-button: #ffffff;
-    --text-other: #4a5568;
-    --text-link : #1a202c;
+    --text-other: #334155;
+    --text-link: #2f5d58;
 }
 
 [data-theme="light"] {
-
-    --bg-body: #f9fbfa;
-    --bg-body-trans: #ffffff;
+    --bg-body: #f8fafc;
+    --bg-body-trans: #f1f5f9;
     --bg-modal: #ffffff;
-    --bg-accent: #e1e1e1;
+    --bg-accent: #cbd5e1;
     --bg-intropage: #ffffff;
-    --bg-button: #f9fbfa;
-    --bg-radioButton: #1a202c;
-    --bg-barAccent: #1a202c;
+    --bg-button: #1e293b;
+    --bg-radioButton: #1e293b;
+    --bg-barAccent: #94a3b8;
 
+    --text-primary: #0f172a;
+    --text-phrase: #475569;
+    --text-button: #ffffff;
+    --text-other: #334155;
+    --text-link: #0f172a;
+}
 
-    --text-primary: #1a202c;
-    --text-phrase: #ffffff;
-    --text-button: #000000;
-    --text-other: #000000;
-    --text-link: #1a202c;
+[data-theme="parchment"] {
+    --bg-body: #f7f3eb;
+    --bg-body-trans: #efe8da;
+    --bg-modal: #fcfaf5;
+    --bg-accent: #dfd3c3;
+    --bg-intropage: #fcfaf5;
+    --bg-button: #7c5841;
+    --bg-radioButton: #7c5841;
+    --bg-barAccent: #c7b6a1;
 
+    --text-primary: #2c2520;
+    --text-phrase: #6e5f55;
+    --text-button: #ffffff;
+    --text-other: #4a3f37;
+    --text-link: #7c5841;
+}
+
+[data-theme="sage"] {
+    --bg-body: #f2f5f1;
+    --bg-body-trans: #e5ece3;
+    --bg-modal: #ffffff;
+    --bg-accent: #c9d6c5;
+    --bg-intropage: #ffffff;
+    --bg-button: #3b523e;
+    --bg-radioButton: #3b523e;
+    --bg-barAccent: #a4b89f;
+
+    --text-primary: #1f2b21;
+    --text-phrase: #526655;
+    --text-button: #ffffff;
+    --text-other: #344537;
+    --text-link: #3b523e;
+}
+
+[data-theme="lavender"] {
+    --bg-body: #f6f4f9;
+    --bg-body-trans: #ece7f3;
+    --bg-modal: #ffffff;
+    --bg-accent: #d8d1e5;
+    --bg-intropage: #ffffff;
+    --bg-button: #574b6b;
+    --bg-radioButton: #574b6b;
+    --bg-barAccent: #b8adc9;
+
+    --text-primary: #241e2e;
+    --text-phrase: #5e546e;
+    --text-button: #ffffff;
+    --text-other: #3d344b;
+    --text-link: #574b6b;
+}
+
+[data-theme="rose"] {
+    --bg-body: #faf4f4;
+    --bg-body-trans: #f3e6e6;
+    --bg-modal: #ffffff;
+    --bg-accent: #e3caca;
+    --bg-intropage: #ffffff;
+    --bg-button: #854d52;
+    --bg-radioButton: #854d52;
+    --bg-barAccent: #c9a6a9;
+
+    --text-primary: #2e1d1f;
+    --text-phrase: #6e5255;
+    --text-button: #ffffff;
+    --text-other: #4a3235;
+    --text-link: #854d52;
 }
 
 [data-theme="dark"] {
+    --bg-body: #111618;
+    --bg-body-trans: #182023;
+    --bg-modal: #1c2528;
+    --bg-accent: #2c3b40;
+    --bg-intropage: #1c2528;
+    --bg-button: #5ca49c;
+    --bg-radioButton: #5ca49c;
+    --bg-barAccent: #3c5056;
 
-    --bg-body: #393a39;
-    --bg-body-trans: #000000;
-    --bg-modal: #000000;
-    --bg-accent: #000000;
-    --bg-intropage: #000000;
-    --bg-button: #252827;
-    --bg-radioButton: #000000;
-    --bg-barAccent: #000000;
+    --text-primary: #f1f5f9;
+    --text-phrase: #94a3b8;
+    --text-button: #0f172a;
+    --text-other: #cbd5e1;
+    --text-link: #7dc4bc;
+}
 
+[data-theme="midnight"] {
+    --bg-body: #121214;
+    --bg-body-trans: #19191d;
+    --bg-modal: #1f1f24;
+    --bg-accent: #38332b;
+    --bg-intropage: #1f1f24;
+    --bg-button: #c5a059;
+    --bg-radioButton: #c5a059;
+    --bg-barAccent: #574c3a;
 
-    --text-primary: #ffffff;
-    --text-phrase: #ffffff;
-    --text-button: #ffffff;
-    --text-other: #ffffff;
-    --text-link : #ffffff;
+    --text-primary: #f3efe6;
+    --text-phrase: #a8a092;
+    --text-button: #121214;
+    --text-other: #d4cec2;
+    --text-link: #d9b873;
+}
 
+[data-theme="forest"] {
+    --bg-body: #101714;
+    --bg-body-trans: #16211c;
+    --bg-modal: #1b2923;
+    --bg-accent: #2c4037;
+    --bg-intropage: #1b2923;
+    --bg-button: #78a890;
+    --bg-radioButton: #78a890;
+    --bg-barAccent: #3e594c;
+
+    --text-primary: #edf3f0;
+    --text-phrase: #92aba0;
+    --text-button: #101714;
+    --text-other: #c5d6ce;
+    --text-link: #8fc2a8;
 }
 
 .grid-container {
@@ -144,16 +236,16 @@ body {
 }
 
 #link {
-    color: var(--text-primary);
+    color: var(--text-link);
 }
 
 #link:hover {
-    color: var(--text-primary);
+    color: var(--text-link);
 }
 
 #appPhrase {
     font-family: var(--font-selected);
-    font-size: clamp(18px, 2.5vw, 36px);
+    font-size: clamp(16px, 2vw, 26px);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -178,8 +270,8 @@ body {
 
 .Header {
     grid-area: Header;
-    background-color: var(--bg-accent);
-    border-bottom: 1px dashed var(--bg-barAccent);
+    background-color: var(--bg-body-trans);
+    border-bottom: 1px solid var(--bg-accent);
     padding: clamp(20px, 4vw, 40px) clamp(20px, 5vw, 60px);
     box-sizing: border-box;
 }
@@ -187,27 +279,32 @@ body {
 .HeaderBar {
     grid-area: HeaderBar;
     font-family: var(--font-selected);
-    font-size: clamp(15px, 1.3vw, 18px) !important;
+    font-size: clamp(14px, 1.2vw, 16px) !important;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--text-other);
-    margin: 8px 0 0px 0px;
+    margin: 12px 0 0px 0px;
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: clamp(15px, 3vw, 50px);
+    gap: clamp(15px, 3vw, 45px);
 }
 
 .HeaderBar a {
     text-decoration: none;
     color: var(--text-other);
+    transition: color 0.2s ease;
+}
+
+.HeaderBar a:hover {
+    color: var(--text-primary);
 }
 
 .Footer {
     grid-area: Footer;
-    background-color: var(--bg-accent);
-    border-top: 1px dashed var(--bg-barAccent);
+    background-color: var(--bg-body-trans);
+    border-top: 1px solid var(--bg-accent);
     padding: clamp(15px, 2vw, 20px) clamp(20px, 5vw, 60px);
     box-sizing: border-box;
 }
@@ -217,7 +314,6 @@ body {
     font-family: var(--font-selected);
     font-size: clamp(12px, 1vw, 14px);
     margin: 4px 0;
-    background-color: var(--bg-accent);
     color: var(--text-other);
 }
 
@@ -225,34 +321,33 @@ body {
     grid-area: Main;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: clamp(20px, 4vw, 40px);
-    display: flex;
+    gap: 16px;
+    padding: clamp(24px, 4vw, 44px);
     justify-content: center;
     align-items: stretch;
 }
 
 #OneLiner {
     font-family: "Dancing Script", cursive;
-    font-size: clamp(20px, 1.3vw, 24px) !important;
+    font-size: clamp(24px, 2vw, 30px) !important;
     color: var(--text-primary);
-    line-height: 1.2;
+    line-height: 1.3;
 }
 
 #introText {
     font-family: var(--font-selected);
     font-size: clamp(15px, 1.3vw, 18px) !important;
     color: var(--text-primary);
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .LoginUser,
 .CreateUser {
-    border-radius: 5px;
+    border-radius: 12px;
     background-color: var(--bg-intropage);
-    border: 2px solid var(--bg-accent);
-    padding: clamp(15px, 2vw, 20px);
-    border-style: outset;
+    border: 1px solid var(--bg-accent);
+    padding: clamp(24px, 3vw, 32px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
     height: 100%;
 }
 
@@ -261,7 +356,8 @@ body {
 .JournalEntry,
 .ContactUs {
     background-color: var(--bg-body-trans);
-    padding: 4px;
+    padding: 12px;
+    border-radius: 12px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -272,7 +368,7 @@ body {
 
 #moodLine,
 #depthLine {
-    font-weight: bold;
+    font-weight: 600;
 }
 
 label {
@@ -281,11 +377,11 @@ label {
 
 .form {
     align-self: center;
-    background-color: var(--bg-body);
-    border: 2px solid var(--bg-accent);
+    background-color: var(--bg-modal);
+    border: 1px solid var(--bg-accent);
     border-radius: 12px;
-    padding: clamp(16px, 2vw, 24px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: clamp(24px, 3vw, 32px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
     width: 100%;
     height: 100%;
     max-width: 100%;
@@ -294,18 +390,20 @@ label {
 
 .formInput {
     width: 100%;
-    padding: 10px;
-    margin: 8px 0;
+    padding: 11px 14px;
+    margin: 8px 0 14px 0;
     display: inline-block;
-    border: 3px solid var(--bg-accent);
-    border-radius: 4px;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    border: 1px solid var(--bg-accent);
+    border-radius: 8px;
     box-sizing: border-box;
-    outline-color: var(--text-other);
+    outline-color: var(--bg-button);
 }
 
 .promptLabel {
     font-family: var(--font-selected);
-    padding: 10px;
+    padding: 10px 0;
     margin: 8px 0;
 }
 
@@ -314,10 +412,13 @@ label {
     max-width: 100%;
     box-sizing: border-box;
     overflow-wrap: break-word;
-    padding: 10px;
-    margin-top: 4px;
+    padding: 12px 14px;
+    margin-top: 6px;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
     font-family: var(--font-selected);
     font-size: clamp(15px, 1.3vw, 18px) !important;
+    line-height: 1.7;
     border: 1px solid var(--bg-accent);
     border-radius: 8px;
     resize: vertical;
@@ -332,17 +433,18 @@ label {
 .generalButton {
     width: auto;
     font-family: var(--font-selected);
+    font-weight: 500;
+    letter-spacing: 0.03em;
     align-content: center;
     background-color: var(--bg-button);
     color: var(--text-button);
-    padding: 8px;
-    margin: 8px 0;
-    border-style: outset;
-    border-radius: 3px;
+    padding: 10px 18px;
+    margin: 8px 8px 8px 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: clamp(12px, 1vw, 14px);
-
-    transition: background-color 0.25s ease, color 0.25s ease;
+    font-size: clamp(13px, 1vw, 14px);
+    transition: background-color 0.25s ease, color 0.25s ease, opacity 0.2s ease;
 }
 
 .submitButton:hover,
@@ -350,17 +452,9 @@ label {
 .journalButton:hover,
 .closeButton:hover,
 .deleteButton:hover,
-.editButton:hover {
-    width: auto;
-    font-family: var(--font-selected);
-    align-content: center;
-    background-color: var(--bg-accent);
-    color: var(--text-other);
-    padding: 8px;
-    margin: 8px 0;
-    border-style: outset;
-    border-radius: 3px;
-    cursor: pointer;
+.editButton:hover,
+.generalButton:hover {
+    opacity: 0.9;
 }
 
 .radioButton {
@@ -377,6 +471,7 @@ label {
 
 .ButtonDescription {
     font-style: italic;
+    color: var(--text-other);
     display: block;
     margin-top: 0px;
     margin-left: 36px;
@@ -393,7 +488,7 @@ label {
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(99, 103, 102, 0.4);
+    background-color: rgba(15, 23, 42, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -405,25 +500,26 @@ label {
     margin: clamp(15px, 5vw, 50px);
     position: relative;
     width: auto;
-    max-width: 600px;
-    border-radius: 5px;
+    max-width: 560px;
+    border-radius: 12px;
     background-color: var(--bg-modal);
-    border: 10px solid var(--bg-accent);
-    padding: 20px;
-    border-style: outset;
+    border: 1px solid var(--bg-accent);
+    padding: 28px 32px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
     overflow-wrap: break-word;
     overflow-y: auto;
     max-height: 80vh;
 }
 
 .modal-box h4 {
-    font-weight: 300;
+    font-weight: 400;
+    line-height: 1.6;
     font-size: clamp(15px, 1.3vw, 18px);
 }
 
 #modal-message {
     font-family: "Dancing Script", cursive;
-    font-size: clamp(22px, 2.2vw, 28px);
+    font-size: clamp(24px, 2.2vw, 30px);
     margin: 0px 0px 8px 0px;
     color: var(--text-primary);
 }
@@ -431,7 +527,7 @@ label {
 .modalEntryDataTextResponses {
     text-align: left;
     margin-top: 12px;
-    line-height: 1.6;
+    line-height: 1.7;
     font-size: clamp(14px, 1.1vw, 16px);
 }
 
@@ -441,10 +537,9 @@ label {
 }
 
 .link:hover {
-    color: var(--text-primary);
+    color: var(--text-link);
     text-decoration: underline;
 }
-
 
 #AboutUs,
 #SupportLegal {
@@ -460,11 +555,11 @@ label {
 .SupportLegalLinks {
     display: flex;
     justify-content: flex-start;
-    gap: clamp(10px, 2vw, 25px);
-    margin: 0 0 15px 0;
+    gap: clamp(10px, 2vw, 20px);
+    margin: 0 0 18px 0;
     flex-wrap: wrap;
-    border-bottom: 1px dashed var(--text-phrase);
-    padding-bottom: 15px;
+    border-bottom: 1px solid var(--bg-accent);
+    padding-bottom: 16px;
     width: 100%;
 }
 
@@ -491,9 +586,9 @@ label {
 
 .onyxQuote {
     background-color: var(--bg-body-trans);
-    border-left: 4px solid var(--bg-barAccent);
-    padding: 12px clamp(15px, 2vw, 24px);
-    margin: 15px 0;
+    border-left: 3px solid var(--bg-button);
+    padding: 16px clamp(18px, 2.5vw, 26px);
+    margin: 18px 0;
     border-radius: 0 8px 8px 0;
     font-style: italic;
     border-top: 1px solid var(--bg-accent);
@@ -501,7 +596,6 @@ label {
     border-bottom: 1px solid var(--bg-accent);
     width: 100%;
 }
-
 
 #AboutUs section .link,
 #SupportLegal section .link {
@@ -511,7 +605,7 @@ label {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     text-decoration: none;
-    opacity: 0.7;
+    opacity: 0.75;
     transition: opacity 0.2s;
 }
 
@@ -519,17 +613,17 @@ label {
 #SupportLegal hr {
     border: 0;
     height: 1px;
-    border-top: 1px dashed var(--bg-accent);
-    margin: 15px 0;
+    background-color: var(--bg-accent);
+    margin: 18px 0;
     width: 100%;
 }
 
 .NavigationPanel {
     display: flex;
     justify-content: flex-start;
-    gap: 15px;
+    gap: 12px;
     margin-top: 25px;
-    padding-top: 15px;
-    border-top: 1px dashed var(--bg-accent);
+    padding-top: 18px;
+    border-top: 1px solid var(--bg-accent);
     width: 100%;
 }
