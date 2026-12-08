@@ -2,37 +2,65 @@
     box-sizing: border-box;
 }
 
+:root {
+    --mood-1-bg: #525b76;
+    --mood-1-text: #f8fafc;
+    --mood-2-bg: #9eb7c7;
+    --mood-2-text: #1e293b;
+    --mood-3-bg: #e5dec9;
+    --mood-3-text: #1e293b;
+    --mood-4-bg: #a7c4b5;
+    --mood-4-text: #1e293b;
+    --mood-5-bg: #ebd07a;
+    --mood-5-text: #1e293b;
+}
+
+[data-theme="dark"],
+[data-theme="midnight"],
+[data-theme="forest"] {
+    --mood-1-bg: #3e465c;
+    --mood-1-text: #f1f5f9;
+    --mood-2-bg: #4b6b7d;
+    --mood-2-text: #f1f5f9;
+    --mood-3-bg: #7a725c;
+    --mood-3-text: #f8fafc;
+    --mood-4-bg: #4d705e;
+    --mood-4-text: #f1f5f9;
+    --mood-5-bg: #9c823b;
+    --mood-5-text: #f8fafc;
+}
+
 .mood_1 {
-    background-color: #4a4e69 !important;
-    color: #ffffff !important;
+    background-color: var(--mood-1-bg) !important;
+    color: var(--mood-1-text) !important;
     font-weight: bold;
 
 }
 
 .mood_2 {
-    background-color: #a8dadc !important;
-    color: #000000 !important;
+    background-color: var(--mood-2-bg) !important;
+    color: var(--mood-2-text) !important;
     font-weight: bold;
 
 }
 
 .mood_3 {
-    background-color: #eae2b7 !important;
-    color: #000000 !important;
+    background-color: var(--mood-3-bg) !important;
+    color: var(--mood-3-text) !important;
     font-weight: bold;
 
 }
 
 .mood_4 {
-    background-color: #a9dfbf !important;
-    color: #000000 !important;
+    background-color: var(--mood-4-bg) !important;
+    color: var(--mood-4-text) !important;
     font-weight: bold;
 
 }
 
 .mood_5 {
-    background-color: #f9c74f !important;
-    color: #000000 !important;
+    background-color: var(--mood-5-bg) !important;
+    color: var(--mood-5-text) !important;
     font-weight: bold;
 }
 
@@ -45,18 +73,19 @@
 
 .moodKey {
     font-family: var(--font-selected);
-    font-size: clamp(15px, 1.3vw, 18px);
+    font-size: clamp(14px, 1.2vw, 16px);
     margin: 8px 0;
     color: var(--text-primary);
-    font-weight: 200;
+    font-weight: 400;
     width: max-content;
     max-width: 100%;
     display: flex;
-    padding: clamp(6px, 1vw, 12px) clamp(8px, 1.5vw, 16px);
+    padding: clamp(8px, 1vw, 12px) clamp(10px, 1.5vw, 18px);
     align-items: center;
     align-content: center;
-    border: clamp(1px, 0.25vw, 2px) dashed var(--bg-accent);
-    gap: 5px;
+    border: 1px solid var(--bg-accent);
+    border-radius: 10px;
+    gap: 8px;
     justify-content: center;
     text-align: center;
     box-sizing: border-box;
@@ -64,7 +93,7 @@
 }
 
 .moodHeader {
-    margin: 0 0 2px 0;
+    margin: 0 0 4px 0;
     padding-top: 16px;
     font-family: var(--font-selected);
     font-size: clamp(14px, 1.3vw, 18px);

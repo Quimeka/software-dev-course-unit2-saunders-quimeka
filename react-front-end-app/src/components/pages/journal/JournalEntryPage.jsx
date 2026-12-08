@@ -44,7 +44,7 @@ function JournalEntryPage({ currentUser, userJournalEntry, setUserJournalEntry, 
 
         if (depthData === "1") {
             if (!userJournalEntry.trim()) {
-                setMessage(`Try again. It's best you capture your thoughts, ${firstName}.`);
+                setMessage(`Your entry is still blank - capture a few thoughts whenever you're ready, ${firstName}`);
                 setShowModalWindow(true);
                 return;
             }
@@ -145,9 +145,9 @@ ${prompt4Clean || "No answer provided."}`;
                                 name="userJournalEntry"
                                 value={userJournalEntry}
                                 onChange={handleJournalTypeChange}
-                                rows="50"
-                                cols="100"
-                                placeholder="Write whatever comes to mind..."
+                                rows="14"
+                                cols="70"
+                                placeholder="Begin whenever you're ready..."
                             />
                         </div>
                     )}

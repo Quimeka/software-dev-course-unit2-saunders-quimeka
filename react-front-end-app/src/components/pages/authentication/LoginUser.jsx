@@ -28,14 +28,14 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
         e.preventDefault();
         //check user email input and provide an error message to the user. 
         if (!formData.userEmail) {
-            setMessage("Please enter your email.");
+            setMessage("We'll need your email address before continuing.");
             setShowModalWindow(true);
             return;
         }
 
         //check user password input and provide an error message to the user. 
         if (!formData.userPassword) {
-            setMessage("Please enter your password.");
+            setMessage("Don't forget to enter your password before signing in.");
             setShowModalWindow(true);
             return;
         }
@@ -44,7 +44,7 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
         const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.userEmail.trim());
 
         if (!isEmailValid) {
-            setMessage("Please  enter a valid email address.");
+            setMessage("We'll need your email address to be corrected before continuing.");
             setShowModalWindow(true);
             return;
 
@@ -92,7 +92,7 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
                 }
             }
         } catch {
-            setMessage("Invalid email or password.");
+            setMessage("Those sign-in details didn't match our records. Take a moment to double-check and try again..");
             setShowModalWindow(true);
         }
     }
@@ -131,7 +131,7 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
                     />
                 </label>
 
-                <button className="submitButton" type="submit">Submit</button>
+                <button className="submitButton" type="submit">Sign In</button>
             </form>
 
             <p>Don't have an account? <Link className="link" to="/create-account">Register now!</Link></p>

@@ -69,7 +69,7 @@ function SecurityPrivacy({ currentUser, message, setMessage, showModalWindow, se
                 setMessage("Password successfully updated!");
                 setShowModalWindow(true);
             }
-        } catch (error) {
+        } catch {
             setMessage("Sorry, the current password was incorrect. Please try again.");
             setShowModalWindow(true);
             setFormData({ userPassword: "", userNewPassword: newPw1, userNewPassword2: newPw2 });
@@ -125,7 +125,7 @@ function SecurityPrivacy({ currentUser, message, setMessage, showModalWindow, se
                     />
                 </label>
 
-                <button className="submitButton" type="submit">Submit</button>
+                <button className="submitButton" type="submit">Save Changes</button>
             </form>
 
         </div>

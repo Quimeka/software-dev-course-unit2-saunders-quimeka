@@ -6,50 +6,48 @@ export const CREATE_USER_FIELDS = [
 ];
 
 export const MOOD_OPTIONS = [
-  { value: "1", moodLabel: "Severely Distressed", description: "I feel completely overwhelmed, exhausted, or stuck." },
-  { value: "2", moodLabel: "Mildly Distressed", description: "I feel anxious, stressed, or emotionally heavy." },
-  { value: "3", moodLabel: "Neutral / Grounded", description: "I feel steady, indifferent, or flat." },
-  { value: "4", moodLabel: "Mildly Pleasant", description: "I feel safe, comfortable, or relatively light." },
-  { value: "5", moodLabel: "Very Flourishing", description: "I feel vibrant, motivated, or deeply joyful." }
+  { value: "1", moodLabel: "Depleted & Overwhelmed", description: "My bandwidth is wiped out, heavy, or stuck right now." },
+  { value: "2", moodLabel: "Low & Stretched Thin", description: "I feel tense, drained, or carrying a lot beneath the surface." },
+  { value: "3", moodLabel: "Steady & Neutral", description: "I feel even, grounded, or just taking things as they come." },
+  { value: "4", moodLabel: "Clear & Balanced", description: "I feel settled, focused, and at ease today." },
+  { value: "5", moodLabel: "Energized & Strong", description: "I feel sharp, grateful, and in a really good headspace." }
 ];
-
 
 export const DEPTH_OPTIONS = [
-  { value: "1", choiceText: "Open-Ended Space", depthLabel: "I just want to write freely without any structure." },
-  { value: "2", choiceText: "Structured Reflection", depthLabel: "I would prefer some specific questions to answer." },
-  { value: "3", choiceText: "Not Interested", depthLabel: "I just want to track my mood for today." },
+  { value: "1", choiceText: "Blank Canvas", depthLabel: "I want an open, unguided space to write freely at my own pace." },
+  { value: "2", choiceText: "Gentle Prompts", depthLabel: "I’d like a few low-pressure questions to help guide my thoughts." },
+  { value: "3", choiceText: "Mood Check-In Only", depthLabel: "I don’t have the bandwidth to write today—just log my check-in." },
 ];
-
 
 export const MOOD_PROMPTS = {
   "1": [
-    "Where do you feel this heavy feeling in your body right now?",
-    "What is one worry or task you can give yourself permission to drop today?",
-    "What is something gentle you need to hear right now?",
-    "What is one tiny thing you can control in this exact moment?"
+    "Where are you noticing this heaviness or fatigue in your body right now?",
+    "What is one expectation or task you can give yourself permission to drop today?",
+    "If you didn't have to fix anything right now, what is the most helpful thing you could remind yourself?",
+    "What is one small physical reset—like water, stepping outside, or resting your eyes—you can take right now?"
   ],
   "2": [
-    "What does this low energy want to say if it could speak?",
-    "What is a small thing, place, or memory that makes you feel safe?",
-    "Can you tell yourself that it is completely okay to not feel okay today?",
-    "What is one small way you can be kind to yourself over the next hour?"
+    "If this tension or stress didn't have to be solved right now, what would it say is draining you most?",
+    "What is a familiar place, routine, or person that helps you feel steady right now?",
+    "If a close friend were dealing with this exact same load today, what would you tell them?",
+    "What is one practical way you can protect your energy over the next hour?"
   ],
   "3": [
-    "How does it feel to simply rest and exist right now without any pressure?",
-    "Look around you. What are 3 ordinary things you can see right now?",
-    "What is a simple task you did today, no matter how small it seems?",
-    "What is one thing you want to choose to focus on for the rest of the day?"
+    "What feels steady or unhurried in your life right now?",
+    "Look around your space—what are three ordinary details you appreciate noticing today?",
+    "What is one everyday thing you showed up for today, even if it felt routine?",
+    "What is one straightforward priority you want to focus on for the rest of your day?"
   ],
   "4": [
-    "What went well today that made you feel balanced or peaceful?",
-    "Who is someone you are glad to have in your life right now?",
-    "What helped you feel so steady and grounded today?",
-    "How can you protect and maintain this good energy moving forward?"
+    "What went well today that helped you feel clear and balanced?",
+    "Who or what has been a solid source of support in your corner lately?",
+    "What does feeling settled and at ease actually feel like in your body right now?",
+    "What boundaries or habits helped protect your focus and peace today?"
   ],
   "5": [
-    "What is bringing you so much joy, excitement, or bright energy right now?",
-    "What is a fun idea or goal you feel inspired to jump into today?",
-    "How can you use this bright energy to lift up your own day or someone else's?",
-    "What is a small reminder you can write down to look back on when times get tough?"
+    "What is giving you momentum, clarity, or strong energy right now?",
+    "What part of your day felt most aligned with what matters to you?",
+    "What choices or mindset helped create space for this good headspace today?",
+    "What is an honest note you want to leave for yourself to read on a tougher, low-bandwidth day?"
   ]
 };

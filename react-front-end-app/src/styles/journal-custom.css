@@ -1,5 +1,3 @@
-@import url('https://googleapis.com');
-
 * {
     box-sizing: border-box;
 }
@@ -13,11 +11,14 @@
 
 .journalEntryCard {
     font-family: var(--font-selected);
-    font-size: 14px;
-    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 16px 0;
     color: var(--text-primary);
-    padding: 8px;
-    border: 2px dashed var(--bg-accent);
+    background-color: var(--bg-body);
+    padding: 20px 24px;
+    border: 1px solid var(--bg-accent);
+    border-radius: 10px;
 }
 
 .JournalEntry h2 {
@@ -34,7 +35,7 @@
 .mainJournal {
     flex: 1;
     margin: auto;
-    padding: 40px 40px;
+    padding: 32px;
     width: 100%;
     box-sizing: border-box;
 }

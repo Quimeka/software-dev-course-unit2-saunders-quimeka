@@ -28,7 +28,7 @@ function UserMood({ currentUser, moodData, setMoodData, firstName, message, setM
 
     //check user input and provide an error message to the user. 
     if (!moodData) {
-      setMessage(`Try again. I'd like to know how you're doing today, ${firstName}!`);
+      setMessage(`Take a moment to choose whichever option best reflects how you're feeling right now, ${firstName}.`)
       setShowModalWindow(true);
       return;
     }

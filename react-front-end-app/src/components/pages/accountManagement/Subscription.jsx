@@ -27,7 +27,7 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
                     setSubscriptionStartDate(subscriptionData.subscriptionStartDate);
                 }
             } catch {
-                setMessage(`Sorry, we're experiencing technical difficulties. Please try again later or contact us directly.`);
+                setMessage(`Something went wrong on our end. Please take a breath and try again in a moment.`);
                 setShowModalWindow(true);
             }
         };
@@ -135,7 +135,7 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
                     });
                 }
             } catch {
-                setMessage(`Sorry, we're experiencing technical difficulties. Please try again later or contact us directly.`);
+                setMessage(`Something went wrong on our end. Please take a breath and try again in a moment.`);
                 setShowModalWindow(true);
             }
         }
@@ -163,7 +163,7 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
                 setShowModalWindow(true);
             }
         } catch {
-            setMessage(`We're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
+            setMessage(`Something went wrong on our end. Please take a breath and try again in a moment.`);
             setShowModalWindow(true);
         }
     };
@@ -287,7 +287,7 @@ function Subscription({ isSubscribed, setIsSubscribed, currentUser, firstName, s
                             required
                         />
                     </label>
-                    <button className="submitButton" type="submit">Submit</button>
+                    <button className="submitButton" type="submit">Submit Subscription Change</button>
                 </form>
             )}
         </div>
