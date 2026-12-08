@@ -14,7 +14,13 @@ function AccountInformation({ isSubscribed, setIsSubscribed, currentUser, setCur
     const { auth, setAuth } = useContext(AuthContext);
 
     let [formData, setFormData] = useState({
-        userFirst:"",
+        userFirst: "",
+        userLast: "",
+        userEmail: "",
+    });
+
+    const [originalData, setOriginalData] = useState({
+        userFirst: "",
         userLast: "",
         userEmail: "",
     });
@@ -30,14 +36,16 @@ function AccountInformation({ isSubscribed, setIsSubscribed, currentUser, setCur
                 const response = await getUserById(currentUser);
                 if (response?.status === 200) {
                     const user = response.data;
-                    setFormData({
+                    const loadedData = {
                         userFirst: user.firstName,
                         userLast: user.lastName,
                         userEmail: user.email,
-                    });
+                    };
+                    setFormData(loadedData);
+                    setOriginalData(loadedData);
                 }
             } catch {
-                setMessage(`Sorry, we're experiencing technical difficulties. Please try again later or contact us directly.`);
+                setMessage(`Something went wrong on our end. Please take a breath and try again in a moment.`);
                 setShowModalWindow(true);
             }
         };
@@ -69,6 +77,17 @@ function AccountInformation({ isSubscribed, setIsSubscribed, currentUser, setCur
         const capitalizedLastName = userLastNameTrim.charAt(0).toUpperCase() + userLastNameTrim.slice(1).toLowerCase();
         const updatedEmail = formData.userEmail.trim();
 
+        //Check if data has changed at all, if not tell user no information wil change.
+        if (
+            capitalizedFirstName === originalData.userFirst &&
+            capitalizedLastName === originalData.userLast &&
+            updatedEmail === originalData.userEmail
+        ) {
+            setMessage(`No changes were made. We'll keep your account information as-is, ${firstName}!`);
+            setShowModalWindow(true);
+            return;
+        }
+
         try {
             //ensure user information is updated  for backend use
             const response = await updateUser(currentUser, {
@@ -81,6 +100,11 @@ function AccountInformation({ isSubscribed, setIsSubscribed, currentUser, setCur
                 const updatedUser = response.data;
                 setFirstName(updatedUser.firstName);
                 setEmailInStorage(updatedUser.email);
+                setOriginalData({
+                    userFirst: updatedUser.firstName,
+                    userLast: updatedUser.lastName,
+                    userEmail: updatedUser.email,
+                });
 
                 if (updatedUser.token) {
                     setTokenInStorage(updatedUser.token);
@@ -93,11 +117,11 @@ function AccountInformation({ isSubscribed, setIsSubscribed, currentUser, setCur
                 setShowModalWindow(true);
             }
         } catch {
-            setMessage("Sorry, we're experiencing technical difficulties. Please try again later.");
+            setMessage("Sorry, this email address is already in use by another user. Please try another email address.");
             setShowModalWindow(true);
-            setFormData({ 
-                userFirst: formData.userFirst, 
-                userLast: formData.userLast, 
+            setFormData({
+                userFirst: formData.userFirst,
+                userLast: formData.userLast,
                 userEmail: "" });
         }
     }
@@ -129,7 +153,7 @@ function AccountInformation({ isSubscribed, setIsSubscribed, currentUser, setCur
                         />
                     </label>))}
 
-                <button className="submitButton" type="submit">Submit</button>
+                <button className="submitButton" type="submit">Save Changes</button>
             </form>
             <Subscription isSubscribed={isSubscribed} setIsSubscribed={setIsSubscribed} currentUser={currentUser} firstName={firstName} setMessage={setMessage} setShowModalWindow={setShowModalWindow} />
             <AccountDeletion currentUser={currentUser} setCurrentUser={setCurrentUser} firstName={firstName} setMessage={setMessage} setShowModalWindow={setShowModalWindow} setJournalUpdate={setJournalUpdate} />

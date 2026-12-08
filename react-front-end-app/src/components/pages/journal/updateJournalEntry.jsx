@@ -47,7 +47,7 @@ function UpdateJournalEntryPage({ currentUser, setUserJournalEntry, firstName, m
 
         if (entryData.depth !== "2") {
             if (!initialEntry.trim()) {
-                setMessage(`Try again. It's best you update your thoughts, ${firstName}.`);
+                setMessage(`our entry can't be empty—add a few thoughts before saving, ${firstName}.`);
                 setShowModalWindow(true);
                 return;
             }
@@ -137,8 +137,8 @@ ${prompt4Clean || "No answer provided."}`;
                                 name="userJournalEntry"
                                 value={initialEntry}
                                 onChange={handleJournalTypeChange}
-                                rows="50"
-                                cols="100"
+                                rows="14"
+                                cols="70"
                             />
                         </div>
                     )}

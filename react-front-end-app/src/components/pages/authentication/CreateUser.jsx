@@ -118,7 +118,7 @@ export default function CreateUser({setCurrentUser, setFirstName, message, setMe
         }
       }
     } catch{
-      setMessage("Sorry, we're experiencing technical difficulties. Please try again later.");
+      setMessage("Sorry, this email address is already in use by another user. Please try another email address.");
       setShowModalWindow(true);
       setFormData({ userFirst: formData.userFirst, userLast: formData.userLast, userEmail: "", userPassword: "" });
     }
@@ -149,7 +149,7 @@ export default function CreateUser({setCurrentUser, setFirstName, message, setMe
             />
           </label>))}
 
-        <button className="submitButton" type="submit">Submit</button>
+        <button className="submitButton" type="submit">Create Account</button>
       </form>
 
 

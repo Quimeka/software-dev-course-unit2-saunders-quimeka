@@ -42,7 +42,7 @@ export default function JournalReview({ isSubscribed, currentUser, date, firstNa
                 }
             }
         } catch {
-            setMessage("We're sorry, but we couldn't delete your journal entry. Please try again.");
+            setMessage(`We couldn't remove that entry just now. Please give it another try in a moment.`);
             setShowDeleteError(true);
         } finally {
             setDeletingEntry(false);

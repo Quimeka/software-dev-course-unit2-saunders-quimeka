@@ -29,7 +29,7 @@ function UserDepth({currentUser, moodData, depthData, setDepthData, firstName, m
 
     //check user input and provide an error message to the user. 
     if (!depthData) {
-      setMessage(`Try again. I'd like to know how best to support your experience today, ${firstName}.`);
+      setMessage(`Choose how you'd like to reflect today before continuing, ${firstName}.`);
       setShowModalWindow(true);
       return;
     }

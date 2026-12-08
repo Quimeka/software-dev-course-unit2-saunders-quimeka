@@ -38,7 +38,7 @@ function ContactUs({ currentUser, message, setMessage, showModalWindow, setShowM
                     }
                 }
             } catch{
-                setMessage(`Sorry, we're experiencing technical difficulties, ${formData.name}. Please try again later or contact us directly.`);
+                setMessage(`Something went wrong on our end. Please take a breath and try again in a moment.`);
                 setShowModalWindow(true);
             }
         };
@@ -112,11 +112,11 @@ function ContactUs({ currentUser, message, setMessage, showModalWindow, setShowM
                             onChange={handleChange}
                             rows="15"
                             cols="50"
-                            placeholder="Please leave your feedback here..."
+                            placeholder="How can we support you today? Write your note here..."
                         />
                     </label>
 
-                    <button className="submitButton" type="submit">Submit</button>
+                    <button className="submitButton" type="submit">Send Message</button>
                 </form>
             </div>
         </div>

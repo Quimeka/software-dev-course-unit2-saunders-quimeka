@@ -58,7 +58,7 @@ function AccountDeletion({ currentUser, setCurrentUser, firstName, setMessage, s
                 setCurrentUser(null);
             }
         } catch {
-            setMessage(`Sorry, we're experiencing technical difficulties, ${firstName}. Please try again later or contact us directly.`);
+            setMessage(`Something went wrong on our end. Please take a breath and try again in a moment.`);
             setShowModalWindow(true);
         }
 
@@ -107,7 +107,7 @@ function AccountDeletion({ currentUser, setCurrentUser, firstName, setMessage, s
                                     onChange={handleChange}
                                 />
                             </label>
-                            <button className="submitButton" type="submit">Submit</button>
+                            <button className="submitButton" type="submit">Delete Account</button>
                         </form>
                     </div>
                 </div>

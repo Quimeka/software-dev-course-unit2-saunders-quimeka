@@ -21,7 +21,7 @@ function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont, setMes
         try {
             await updateAppearance(currentUser, { theme: newTheme, font });
         } catch {
-            setMessage("Error updating theme preference. Please try again.");
+            setMessage(`We couldn't save your theme preference just now. Please try again in a moment.`);
             setShowModalWindow(true);
         }
     };
@@ -33,7 +33,7 @@ function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont, setMes
         try {
             await updateAppearance(currentUser, { theme, font: newFont });
         } catch {
-            setMessage("Error updating font preference. Please try again.");
+            setMessage(`We couldn't save your font preference just now. Please try again in a moment.`);
             setShowModalWindow(true);
         }
     };
@@ -49,16 +49,22 @@ function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont, setMes
                         onClose={() => setShowModalWindow(false)}>
                     </ModalWindow>
                 )}
-                
+
                 <form>
                     <select
                         id="themeSelection"
                         value={theme}
                         onChange={handleThemeChange}
                     >
-                        <option value="default">Default</option>
-                        <option value="light">Light</option>
-                        <option value="dark">Dark</option>
+                        <option value="default">Seafoam Mist (Default)</option>
+                        <option value="light">Pure Daylight</option>
+                        <option value="parchment">Warm Parchment</option>
+                        <option value="sage">Botanical Sage</option>
+                        <option value="lavender">Evening Lavender</option>
+                        <option value="rose">Blush Clay</option>
+                        <option value="dark">Deep Slate (Dark)</option>
+                        <option value="midnight">Midnight Onyx</option>
+                        <option value="forest">Twilight Pine</option>
                     </select>
                 </form>
             </div>
@@ -70,22 +76,22 @@ function AppearanceDisplay({ currentUser, theme, setTheme, font, setFont, setMes
                         value={font}
                         onChange={handleFontChange}
                     >
-                        <option value="Georgia" style={{ fontFamily: 'Georgia, serif' }}>Georgia</option>
-                        <option value="Times New Roman" style={{ fontFamily: "'Times New Roman', Times, serif" }}>Times New Roman</option>
-                        <option value="Arial" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>Arial</option>
-                        <option value="Helvetica" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>Helvetica</option>
-                        <option value="Arial Black" style={{ fontFamily: "'Arial Black', Gadget, sans-serif" }}>Arial Black</option>
-                        <option value="Impact" style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}>Impact</option>
-                        <option value="Lucida Sans Unicode" style={{ fontFamily: "'Lucida Sans Unicode', 'Lucida Grande', sans-serif" }}>Lucida Sans Unicode</option>
-                        <option value="Tahoma" style={{ fontFamily: 'Tahoma, Geneva, sans-serif' }}>Tahoma</option>
-                        <option value="Verdana" style={{ fontFamily: 'Verdana, Geneva, sans-serif' }}>Verdana</option>
-                        <option value="Courier New" style={{ fontFamily: "'Courier New', Courier, monospace" }}>Courier New</option>
-                        <option value="Lucida Console" style={{ fontFamily: "'Lucida Console', Monaco, monospace" }}>Lucida Console</option>
-                        <option value="serif" style={{ fontFamily: 'serif' }}>serif</option>
-                        <option value="sans-serif" style={{ fontFamily: 'sans-serif' }}>sans-serif</option>
-                        <option value="cursive" style={{ fontFamily: 'cursive' }}>cursive</option>
-                        <option value="fantasy" style={{ fontFamily: 'fantasy' }}>fantasy</option>
-                        <option value="monospace" style={{ fontFamily: 'monospace' }}>monospace</option>
+                        <optgroup label="Classic & Literary (Serif)">
+                            <option value="Georgia" style={{ fontFamily: 'Georgia, serif' }}>Georgia (Default)</option>
+                            <option value="Palatino Linotype" style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, serif" }}>Palatino</option>
+                            <option value="Times New Roman" style={{ fontFamily: "'Times New Roman', Times, serif" }}>Times New Roman</option>
+                        </optgroup>
+                        <optgroup label="Clean & Modern (Sans-Serif)">
+                            <option value="Montserrat" style={{ fontFamily: "'Montserrat', sans-serif" }}>Montserrat</option>
+                            <option value="Verdana" style={{ fontFamily: 'Verdana, Geneva, sans-serif' }}>Verdana</option>
+                            <option value="Tahoma" style={{ fontFamily: 'Tahoma, Geneva, sans-serif' }}>Tahoma</option>
+                            <option value="Trebuchet MS" style={{ fontFamily: "'Trebuchet MS', Helvetica, sans-serif" }}>Trebuchet MS</option>
+                            <option value="Arial" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>Arial</option>
+                        </optgroup>
+                        <optgroup label="Typewriter (Monospace)">
+                            <option value="Courier New" style={{ fontFamily: "'Courier New', Courier, monospace" }}>Courier New</option>
+                            <option value="Lucida Console" style={{ fontFamily: "'Lucida Console', Monaco, monospace" }}>Lucida Console</option>
+                        </optgroup>
                     </select>
                 </form>
             </div>
