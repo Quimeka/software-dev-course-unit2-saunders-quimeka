@@ -47,7 +47,7 @@ function UpdateJournalEntryPage({ currentUser, setUserJournalEntry, firstName, m
 
         if (entryData.depth !== "2") {
             if (!initialEntry.trim()) {
-                setMessage(`our entry can't be empty—add a few thoughts before saving, ${firstName}.`);
+                setMessage(`Your entry can't be empty—add a few thoughts before saving, ${firstName}.`);
                 setShowModalWindow(true);
                 return;
             }
