@@ -6,9 +6,10 @@ import { useNavigate, Link } from 'react-router';
 import ModalWindow from '../common/ModalWindow.jsx';
 import { CREATE_USER_FIELDS } from '../../../shared/userGlobals.js';
 
-export default function CreateUser({setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow }) {
+export default function CreateUser({ setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow }) {
   const navigate = useNavigate();
   const { setAuth } = useContext(AuthContext);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
     userFirst: "",
@@ -87,6 +88,7 @@ export default function CreateUser({setCurrentUser, setFirstName, message, setMe
     const email = formData.userEmail.trim();
     const password = formData.userPassword.trim();
 
+    setIsSubmitting(true);
     try {
       const registerResponse = await requestRegistration({
         firstName: capitalizedFirstName,
@@ -117,10 +119,12 @@ export default function CreateUser({setCurrentUser, setFirstName, message, setMe
           setFormData({ userFirst: "", userLast: "", userEmail: "", userPassword: "" });
         }
       }
-    } catch{
+    } catch {
       setMessage("Sorry, this email address is already in use by another user. Please try another email address.");
       setShowModalWindow(true);
       setFormData({ userFirst: formData.userFirst, userLast: formData.userLast, userEmail: "", userPassword: "" });
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -149,7 +153,9 @@ export default function CreateUser({setCurrentUser, setFirstName, message, setMe
             />
           </label>))}
 
-        <button className="submitButton" type="submit">Create Account</button>
+        <button className="submitButton" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Creating Account..." : "Create Account"}
+        </button>
       </form>
 
 
