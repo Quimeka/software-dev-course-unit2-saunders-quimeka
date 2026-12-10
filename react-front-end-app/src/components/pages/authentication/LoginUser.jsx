@@ -10,6 +10,7 @@ import ModalWindow from '../common/ModalWindow.jsx';
 function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow, setTheme, setFont }) {
     const navigate = useNavigate();
     const { setAuth } = useContext(AuthContext);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [formData, setFormData] = useState({
         userEmail: "",
@@ -51,6 +52,7 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
         }
 
         //check for login credentials and provide an error message to the user. 
+        setIsSubmitting(true);
         try {
             const email = formData.userEmail.trim();
             const response = await requestLogin({
@@ -94,6 +96,8 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
         } catch {
             setMessage("Those sign-in details didn't match our records. Take a moment to double-check and try again..");
             setShowModalWindow(true);
+        } finally {
+            setIsSubmitting(false);
         }
     }
 
@@ -131,7 +135,9 @@ function LoginUser({ setIsSubscribed, setCurrentUser, setFirstName, message, set
                     />
                 </label>
 
-                <button className="submitButton" type="submit">Sign In</button>
+                <button className="submitButton" type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? "Signing In..." : "Sign In"}
+                </button>
             </form>
 
             <p>Don't have an account? <Link className="link" to="/create-account">Register now!</Link></p>
