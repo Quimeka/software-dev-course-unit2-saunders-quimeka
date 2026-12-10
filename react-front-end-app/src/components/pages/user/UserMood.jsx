@@ -49,7 +49,7 @@ function UserMood({ currentUser, moodData, setMoodData, firstName, message, setM
 
         <form className="form" onSubmit={handleSubmit}>
 
-          <h3 id="moodLine" >How would you rate your overall emotional state right now, {firstName}?</h3>
+          <h3 id="moodLine" >How is your energy and headspace feeling right now, {firstName}?</h3>
 
           {MOOD_OPTIONS.map((mood) => (
             <label key={mood.value} className="formLabel">

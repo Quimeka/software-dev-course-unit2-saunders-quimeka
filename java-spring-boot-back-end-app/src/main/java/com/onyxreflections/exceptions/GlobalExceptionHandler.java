@@ -87,6 +87,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return new ResponseEntity<>(errorObject, HttpStatus.NOT_FOUND);
     }
 
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    @ExceptionHandler(UserNotValidatedException.class)
+    protected ResponseEntity<Object> handleUsernameNotFoundException(UserNotValidatedException ex,                                                                     WebRequest request) {
+        ErrorObject errorObject = new ErrorObject(
+                HttpStatus.FORBIDDEN.value(),
+                ex.getMessage(),
+                new Date(),
+                "USER_NOT_VALIDATED"
+        );
+        return new ResponseEntity<>(errorObject, HttpStatus.FORBIDDEN);
+    }
+
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler(JournalEntryNotFoundException.class)
     protected ResponseEntity<Object> handleJournalEntryNotFoundException(JournalEntryNotFoundException ex,                                                                     WebRequest request) {
