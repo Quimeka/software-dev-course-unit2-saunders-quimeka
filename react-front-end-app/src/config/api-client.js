@@ -2,7 +2,7 @@ import axios from 'axios';
 import { getTokenFromStorage } from '@services/storageService';
 
 //Base url for API requests
-const apiClient = axios.create({ baseURL: 'http://localhost:8080/api' });
+const apiClient = axios.create({ baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api' });
 
 //Configuration to add token to the Authorization header for all requests except login and register
 apiClient.interceptors.request.use(
