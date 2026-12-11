@@ -17,6 +17,9 @@ export function parseJournalLines(depth, entryText) {
     }
 
     if (String(depth) === "2") {
+        if (entryText.includes("\n---\n")) {
+            return entryText.split("\n---\n");
+        }
         return entryText.split('\n').filter(paragraph => paragraph.trim() !== '');
     }
 

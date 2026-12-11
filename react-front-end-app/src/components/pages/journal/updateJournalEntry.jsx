@@ -67,15 +67,16 @@ function UpdateJournalEntryPage({ currentUser, setUserJournalEntry, firstName, m
                 return;
             }
 
-            finalEntry =
-                `${promptsForToday[0]}
-${prompt1Clean || "No answer provided."}
-${promptsForToday[1]}
-${prompt2Clean || "No answer provided."}
-${promptsForToday[2]}
-${prompt3Clean || "No answer provided."}
-${promptsForToday[3]}
-${prompt4Clean || "No answer provided."}`;
+            finalEntry = [
+                promptsForToday[0],
+                prompt1Clean || "No answer provided.",
+                promptsForToday[1],
+                prompt2Clean || "No answer provided.",
+                promptsForToday[2],
+                prompt3Clean || "No answer provided.",
+                promptsForToday[3],
+                prompt4Clean || "No answer provided."
+            ].join("\n---\n");
         }
 
         try {
@@ -109,7 +110,9 @@ ${prompt4Clean || "No answer provided."}`;
     const todayMoodDisplay = setText("mood", entryData.mood);
     const todayDepthDisplay = setText("depth", entryData.depth);
 
-    const promptsForToday = MOOD_PROMPTS[entryData.mood];
+    const promptsForToday = entryLines[0]
+        ? [entryLines[0], entryLines[2], entryLines[4], entryLines[6]]
+        : MOOD_PROMPTS[entryData.mood]?.[0] || [];
 
     //populate journal form with user input; provide form based on depth.
     return (
