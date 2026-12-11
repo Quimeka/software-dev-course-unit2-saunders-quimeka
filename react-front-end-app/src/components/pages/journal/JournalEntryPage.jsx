@@ -7,17 +7,19 @@ import { addNewJournalEntry, getAllJournalEntries } from '../../../services/jour
 import setText from '../../../shared/setTextForEntries.js';
 import { getDate } from '../../../shared/getTodaysDate.js';
 
-function JournalEntryPage({ currentUser, userJournalEntry, setUserJournalEntry, moodData, setMoodData, depthData, setDepthData, firstName, message, setMessage, showModalWindow, setShowModalWindow, setJournalUpdate }) {
+function JournalEntryPage({ currentUser, userJournalEntry, setUserJournalEntry, moodData, setMoodData, depthData, setDepthData, firstName, message, setMessage, showModalWindow, setShowModalWindow, setJournalUpdate, isSubscribed }) {
     const navigate = useNavigate();
     const [entryMode, setEntryMode] = useState(null);
+    const [promptSetIndex, setPromptSetIndex] = useState(0);
+
     //establish prop for prompts
     const [promptAnswers, setPromptAnswers] = useState(
         {
-            q1: "",
-            q2: "",
-            q3: "",
-            q4: ""
-        });
+        q1: "",
+        q2: "",
+        q3: "",
+        q4: ""
+    });
 
     useEffect(() => {
         if (!currentUser) {
@@ -25,6 +27,11 @@ function JournalEntryPage({ currentUser, userJournalEntry, setUserJournalEntry, 
             return;
         }
     }, [currentUser, navigate]);
+
+    // Reset to the first prompt set whenever the selected mood changes
+    useEffect(() => {
+        setPromptSetIndex(0);
+    }, [moodData]);
 
     const handleJournalTypeChange = (e) => {
         setUserJournalEntry(e.target.value);
@@ -35,6 +42,17 @@ function JournalEntryPage({ currentUser, userJournalEntry, setUserJournalEntry, 
             ...prevData,
             [key]: value
         }));
+    };
+
+    const handlePromptShuffle = () => {
+        const promptSets = MOOD_PROMPTS[moodData] || [];
+        if (promptSets.length > 1) {
+            if (promptSetIndex + 1 < promptSets.length) {
+                setPromptSetIndex(promptSetIndex + 1);
+            } else {
+                setPromptSetIndex(0);
+            }
+        }
     };
 
     const handleSubmit = async (e) => {
@@ -63,15 +81,16 @@ function JournalEntryPage({ currentUser, userJournalEntry, setUserJournalEntry, 
                 return;
             }
 
-            finalEntry =
-                `${promptsForToday[0]}
-${prompt1Clean || "No answer provided."}
-${promptsForToday[1]}
-${prompt2Clean || "No answer provided."}
-${promptsForToday[2]}
-${prompt3Clean || "No answer provided."}
-${promptsForToday[3]}
-${prompt4Clean || "No answer provided."}`;
+            finalEntry = [
+                promptsForToday[0],
+                prompt1Clean || "No answer provided.",
+                promptsForToday[1],
+                prompt2Clean || "No answer provided.",
+                promptsForToday[2],
+                prompt3Clean || "No answer provided.",
+                promptsForToday[3],
+                prompt4Clean || "No answer provided."
+            ].join("\n---\n");
         }
 
         try {
@@ -93,6 +112,7 @@ ${prompt4Clean || "No answer provided."}`;
                 setUserJournalEntry("");
                 setDepthData(null);
                 setMoodData(null);
+                setPromptSetIndex(0);
                 setPromptAnswers({
                     q1: "",
                     q2: "",
@@ -113,8 +133,8 @@ ${prompt4Clean || "No answer provided."}`;
     const todayMoodDisplay = setText("mood", moodData);
     const todayDepthDisplay = setText("depth", depthData);
 
-    //pull prompts based on user input
-    const promptsForToday = MOOD_PROMPTS[moodData];
+    const totalPromptSets = MOOD_PROMPTS[moodData]?.length || 0;
+    const promptsForToday = MOOD_PROMPTS[moodData]?.[promptSetIndex] || [];
 
     //populate journal form with user input; provide form based on depth.
     return (
@@ -152,8 +172,20 @@ ${prompt4Clean || "No answer provided."}`;
                         </div>
                     )}
 
-                    {entryMode === "2" && promptsForToday && (
+                    {entryMode === "2" && promptsForToday.length > 0 && (
                         <div className="PromptGroup">
+                            {isSubscribed && (
+                                <div className="shuffleButton">
+                                    <button
+                                        className="journalButton"
+                                        type="button"
+                                        onClick={handlePromptShuffle}
+                                    >
+                                        Shuffle Prompts
+                                    </button>
+                                </div>
+                            )}
+
                             {promptsForToday.map((prompt, index) => {
                                 const key = `q${index + 1}`;
                                 return (
