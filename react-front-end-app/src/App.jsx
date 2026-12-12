@@ -37,6 +37,7 @@ function App() {
   const [entryMode, setEntryMode] = useState(null);
   const [date, setDate] = useState(new Date());
   const [showModalWindow, setShowModalWindow] = useState(false);
+  const [showGuideModal, setShowGuideModal] = useState(false);
   const [message, setMessage] = useState("");
   const [journalUpdate, setJournalUpdate] = useState([]);
   const [entryData, setEntryData] = useState("");
@@ -66,6 +67,7 @@ function App() {
       setJournalUpdate([]);
       setTheme("default");
       setFont("Georgia");
+      setShowGuideModal(false);
     }
   };
 
@@ -88,7 +90,7 @@ function App() {
 
         <Route path="/create-account" element={
           <Home currentUser={currentUser} firstName={firstName}>
-            <CreateUser setIsSubscribed={setIsSubscribed} currentUser={currentUser} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} setTheme={setTheme} setFont={setFont} />
+            <CreateUser setIsSubscribed={setIsSubscribed} currentUser={currentUser} setCurrentUser={setCurrentUser} firstName={firstName} setFirstName={setFirstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} setTheme={setTheme} setFont={setFont} setShowGuideModal={setShowGuideModal} />
           </Home>
         } />
 
@@ -97,7 +99,7 @@ function App() {
         } />
 
         <Route path="/mood" element={
-          <UserMood setIsSubscribed={setIsSubscribed} currentUser={currentUser} moodData={moodData} setMoodData={setMoodData} firstName={firstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} />
+          <UserMood setIsSubscribed={setIsSubscribed} currentUser={currentUser} moodData={moodData} setMoodData={setMoodData} firstName={firstName} message={message} setMessage={setMessage} showModalWindow={showModalWindow} setShowModalWindow={setShowModalWindow} showGuideModal={showGuideModal} setShowGuideModal={setShowGuideModal} />
         } />
 
         <Route path="/depth" element={

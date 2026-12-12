@@ -4,7 +4,7 @@ import SubmitGoBack from '../common/SubmitGoBack.jsx';
 import ModalWindow from '../common/ModalWindow.jsx';
 import { MOOD_OPTIONS } from '../../../shared/userGlobals.js';
 
-function UserMood({ currentUser, moodData, setMoodData, firstName, message, setMessage, showModalWindow, setShowModalWindow }) {
+function UserMood({ currentUser, moodData, setMoodData, firstName, message, setMessage, showModalWindow, setShowModalWindow, showGuideModal, setShowGuideModal }) {
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -39,6 +39,22 @@ function UserMood({ currentUser, moodData, setMoodData, firstName, message, setM
   return (
     <div className="main">
       <div className="UserMood">
+        {showGuideModal && (
+          <div className="modal-overlay" onClick={() => setShowGuideModal(false)}>
+            <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+              <h3>Welcome to Onyx Reflections, {firstName}!</h3>
+              <p>Here is how to get started:</p>
+              <ul style={{ textAlign: 'left', lineHeight: '1.6' }}>
+                <li><strong>Check in with your mood:</strong> Pick the option that best matches your current headspace.</li>
+                <li><strong>Choose your reflection style:</strong> Free write on a blank canvas, answer gentle prompts, or log a quick mood check-in only.</li>
+                <li><strong>Track & revisit on your calendar:</strong> Every entry color-codes your calendar so you can spot patterns and click any day to review or edit past sessions.</li>
+              </ul>
+              <button className="closeButton" type="button" onClick={() => setShowGuideModal(false)}>
+                Got It, Let's Start
+              </button>
+            </div>
+          </div>
+        )}
 
         {showModalWindow && (
           <ModalWindow

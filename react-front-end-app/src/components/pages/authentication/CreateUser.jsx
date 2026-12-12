@@ -6,7 +6,7 @@ import { useNavigate, Link } from 'react-router';
 import ModalWindow from '../common/ModalWindow.jsx';
 import { CREATE_USER_FIELDS } from '../../../shared/userGlobals.js';
 
-export default function CreateUser({ setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow }) {
+export default function CreateUser({ setCurrentUser, setFirstName, message, setMessage, showModalWindow, setShowModalWindow, setShowGuideModal }) {
   const navigate = useNavigate();
   const { setAuth } = useContext(AuthContext);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -113,9 +113,8 @@ export default function CreateUser({ setCurrentUser, setFirstName, message, setM
 
           setCurrentUser(newUserCreated.id);
           setFirstName(capitalizedFirstName);
-          setMessage(`Welcome to the Onyx Reflections community, ${capitalizedFirstName}!`);
-          navigate('/mood')
-          setShowModalWindow(true);
+          setShowGuideModal(true);
+          navigate('/mood');
           setFormData({ userFirst: "", userLast: "", userEmail: "", userPassword: "" });
         }
       }
