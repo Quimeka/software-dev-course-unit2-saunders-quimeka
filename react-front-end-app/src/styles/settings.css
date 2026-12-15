@@ -8,6 +8,8 @@
     align-items: flex-start;
     justify-content: flex-start;
     padding: 0 !important;
+    width: 100%;
+    max-width: 100%;
 }
 
 .settingsBar {
@@ -19,7 +21,7 @@
     border-right: 1px solid var(--bg-accent);
     position: sticky;
     top: 0;
-    height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
 }
 
@@ -44,6 +46,8 @@
 
 .settingsContent {
     flex: 1;
+    min-width: 0;
+    max-width: 100%;
     padding: clamp(24px, 4vw, 44px);
 }
 
@@ -128,7 +132,9 @@
     display: flex;
     gap: 15px;
     align-content: center;
-    width: max-content;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
 }
 
 html {
